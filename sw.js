@@ -1,4 +1,4 @@
-const CACHE_NAME = 'strider-tech-v5';
+const CACHE_NAME = 'strider-tech-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',

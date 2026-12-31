@@ -479,6 +479,10 @@
               <input id="set-qris-image" class="input" type="url" />
             </div>
             <div class="form-group">
+              <label class="form-label">Endpoint Functions (createPayment URL)</label>
+              <input id="set-fn-url" class="input mono" type="url" />
+            </div>
+            <div class="form-group">
               <label class="form-label">Catatan Footer Invoice</label>
               <textarea id="set-note" class="textarea"></textarea>
             </div>
@@ -601,6 +605,18 @@
           <button id="btn-copy-dana" class="btn btn-sm" type="button">Salin Nomor DANA</button>
           <a id="btn-open-dana" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer">Buka DANA</a>
         </div>
+      </div>
+
+      <div class="card" style="background:var(--bg);margin-bottom:12px;">
+        <div class="card-head" style="margin-bottom:8px;">
+          <div class="card-title">QRIS / Pembayaran Otomatis</div>
+          <span id="pay-auto-status" class="badge">BELUM DIBUAT</span>
+        </div>
+        <div class="row-2" style="margin-bottom:8px;">
+          <button id="btn-create-qris-auto" class="btn btn-primary btn-sm" type="button">Buat QRIS Otomatis</button>
+          <button id="btn-create-dana-auto" class="btn btn-sm" type="button">Buat Link Otomatis</button>
+        </div>
+        <div id="pay-auto-detail" class="item-meta"></div>
       </div>
 
       <form id="form-confirm-pay">
@@ -852,6 +868,7 @@
         $("set-dana-url").value = settings.danaUrl || "";
         $("set-qris-payload").value = settings.qrisPayload || "";
         $("set-qris-image").value = settings.qrisImage || "";
+        $("set-fn-url").value = settings.functionsCreatePaymentUrl || "";
         $("set-note").value = settings.note || "";
       }, (e) => console.warn("settings:", e.message)));
     }
@@ -988,8 +1005,62 @@
       payMethod = "QRIS";
       $("pay-method-chips").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x.dataset.method === "QRIS"));
       renderPaymentPanels();
+      $("pay-auto-status").textContent = "SIAP";
+      $("pay-auto-status").className = "badge";
+      $("pay-auto-detail").textContent = "";
       openModal("modal-pay");
     }
+
+    async function triggerAutoPayment(channel) {
+      if (!currentUser || !activePayOrder) return;
+      const endpoint = (settings.functionsCreatePaymentUrl || "").trim();
+      if (!endpoint) {
+        showToast("Isi Endpoint Functions di tab AKUN terlebih dahulu");
+        return;
+      }
+      const amount = Math.max(1, Math.round(Number($("pay-amount").value) || 0));
+      try {
+        $("pay-auto-status").textContent = "MEMPROSES";
+        $("pay-auto-status").className = "badge badge-warn";
+        const idToken = await currentUser.getIdToken();
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`
+          },
+          body: JSON.stringify({
+            orderId: activePayOrder.id,
+            channel,
+            amount
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || "Gagal membuat pembayaran otomatis");
+
+        if (data.qrImageUrl) {
+          $("pay-qris-img").src = data.qrImageUrl;
+          $("pay-qris-img").classList.remove("hidden");
+        }
+        if (data.qrString) {
+          $("pay-qris-text").textContent = data.qrString;
+        }
+        if (data.redirectUrl) {
+          $("btn-open-dana").href = data.redirectUrl;
+          $("btn-open-dana").classList.remove("hidden");
+        }
+        $("pay-auto-status").textContent = (data.status || "PENDING").toUpperCase();
+        $("pay-auto-detail").textContent = `ID: ${data.midtransOrderId} • Menunggu webhook otomatis`;
+        showToast("QRIS / pembayaran otomatis dibuat");
+      } catch (err) {
+        $("pay-auto-status").textContent = "GAGAL";
+        $("pay-auto-status").className = "badge badge-bad";
+        showToast(err.message);
+      }
+    }
+
+    $("btn-create-qris-auto").addEventListener("click", () => triggerAutoPayment("qris"));
+    $("btn-create-dana-auto").addEventListener("click", () => triggerAutoPayment("dana"));
 
     $("form-confirm-pay").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1241,6 +1312,7 @@
           danaUrl: $("set-dana-url").value.trim(),
           qrisPayload: $("set-qris-payload").value.trim(),
           qrisImage: $("set-qris-image").value.trim(),
+          functionsCreatePaymentUrl: $("set-fn-url").value.trim(),
           note: $("set-note").value.trim(),
           updatedAt: serverTimestamp()
         }, { merge: true });

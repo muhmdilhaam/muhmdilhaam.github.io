@@ -2,2907 +2,1058 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a0a" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c0d0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="strider.tech" />
-  <meta name="description" content="Manajemen order, mutasi keuangan, dan komponen project strider.tech" />
-  <title>strider.tech</title>
+  <title>strider.tech — Manajemen Order & Keuangan</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./strider-logo.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./strider-icon-192.png" />
   <link rel="apple-touch-icon" href="./strider-icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0a0a0a;
-      --bg-bar: rgba(10, 10, 10, 0.94);
-      --surface: #141414;
-      --surface-2: #1a1a1a;
-      --surface-3: #222222;
-      --border: #262626;
-      --border-strong: #3a3a3a;
-      --text: #f5f5f5;
-      --text-muted: #9ca3af;
-      --text-dim: #737373;
-      --accent: #ff4d00;
-      --accent-hover: #ff621f;
-      --accent-soft: rgba(255, 77, 0, 0.14);
-      --green: #4ade80;
-      --green-bg: rgba(22, 163, 74, 0.13);
-      --green-border: rgba(34, 197, 94, 0.38);
-      --amber: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.35);
-      --red: #f87171;
-      --red-bg: rgba(239, 68, 68, 0.12);
-      --red-border: rgba(239, 68, 68, 0.42);
-      --blue: #38bdf8;
-      --blue-bg: rgba(56, 189, 248, 0.12);
-      --blue-border: rgba(56, 189, 248, 0.35);
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --header-h: 58px;
-      --nav-h: 64px;
-      --radius: 6px;
+      --bg: #0c0d0f;
+      --surface: #14161a;
+      --surface-2: #1c1f25;
+      --border: #262a33;
+      --text: #f3f4f6;
+      --muted: #8b92a2;
+      --accent: #ff4d1c;
+      --accent-soft: rgba(255, 77, 28, 0.14);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --bad: #ef4444;
+      --bad-soft: rgba(239, 68, 68, 0.14);
+      --radius: 10px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.5;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    button { cursor: pointer; background: none; border: none; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-
+    html, body { background: var(--bg); color: var(--text); font-family: var(--font-sans); min-height: 100vh; overflow-x: hidden; }
+    body { padding-bottom: 84px; }
     .mono { font-family: var(--font-mono); }
-    .hidden { display: none !important; }
-    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* SCROLLBAR */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #2c2c2c; border-radius: 3px; }
-
-    /* AUTH SCREEN */
-    #auth-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
-      background:
-        radial-gradient(circle at 50% -10%, rgba(255, 77, 0, 0.14), transparent 46%),
-        var(--bg);
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px 24px;
-    }
-
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .auth-brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-    }
-
-    .auth-brand-name {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .sq {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .auth-sub {
-      color: var(--text-muted);
-      font-size: 13px;
-      margin-bottom: 22px;
-    }
-
-    .btn-google {
-      width: 100%;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #f5f5f5;
-      color: #111111;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border-radius: var(--radius);
-      transition: background 0.15s;
-    }
-    .btn-google:hover { background: #ffffff; }
-
-    .auth-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 18px 0;
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .auth-divider::before, .auth-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .auth-error {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border: 1px solid var(--red-border);
-      background: var(--red-bg);
-      color: #fecaca;
-      border-radius: var(--radius);
-      font-size: 12px;
-    }
-
-    /* TOP HEADER */
     .topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: var(--header-h);
-      background: var(--bg-bar);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 12px;
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: rgba(12, 13, 15, 0.92);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
     }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img, .brand-logo { width: 28px; height: 28px; border-radius: 6px; display: block; }
+    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-name span { color: var(--accent); }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      font-family: var(--font-mono); letter-spacing: 0.04em;
+      background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(34,197,94,0.3);
+    }
+    .live-pill.offline { background: var(--warn-soft); color: var(--warn); border-color: rgba(245,158,11,0.3); }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
-    .topbar-inner {
-      width: 100%;
-      max-width: 980px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.15s ease; font-family: var(--font-sans);
     }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-danger { background: var(--bad-soft); border-color: rgba(239,68,68,0.35); color: var(--bad); }
+    .btn-sm { padding: 5px 9px; font-size: 11px; }
+    .btn-block { width: 100%; padding: 11px 14px; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 14px 24px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
 
-    .brand img {
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
-      border-radius: 4px;
-    }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 3px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      border: 1px solid var(--green-border);
-      background: var(--green-bg);
-      color: var(--green);
-      white-space: nowrap;
-    }
-    .status-pill .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-    .status-pill.offline {
-      border-color: var(--amber-border);
-      background: var(--amber-bg);
-      color: var(--amber);
-    }
-    .status-pill.sync {
-      border-color: var(--blue-border);
-      background: var(--blue-bg);
-      color: var(--blue);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-cmd {
-      height: 34px;
-      padding: 0 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: border-color 0.15s, color 0.15s;
-    }
-    .btn-cmd:hover { border-color: var(--border-strong); color: var(--text); }
-
-    .btn-primary {
-      height: 34px;
-      padding: 0 12px;
-      background: var(--accent);
-      color: #ffffff;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s;
-      white-space: nowrap;
-    }
-    .btn-primary:hover { background: var(--accent-hover); }
-
-    .btn-secondary {
-      height: 36px;
-      padding: 0 14px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s, border-color 0.15s;
-      white-space: nowrap;
-    }
-    .btn-secondary:hover { background: var(--surface-3); border-color: #525252; }
-
-    .btn-danger {
-      height: 36px;
-      padding: 0 16px;
-      border: 1px solid var(--red-border);
-      background: transparent;
-      color: var(--red);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: background 0.15s;
-      white-space: nowrap;
-    }
-    .btn-danger:hover { background: var(--red-bg); }
-
-    .btn-sm { height: 30px; padding: 0 10px; font-size: 10px; }
-    .btn-block { width: 100%; height: 42px; }
-
-    /* MAIN LAYOUT */
-    .app-main {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: calc(var(--header-h) + 16px) 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);
-    }
-
-    /* CARDS & SECTION HEADERS */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
     }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .card-title {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--text);
+    }
+    .card-title::before {
+      content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); display: inline-block;
+    }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px;
     }
+    .kpi-label { font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-val { font-family: var(--font-mono); font-size: 18px; font-weight: 700; margin-top: 6px; word-break: break-word; }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-val.warn { color: var(--warn); }
+    .kpi-val.bad { color: var(--bad); }
 
-    .section-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
     }
-
-    .section-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    /* KPI GRID */
-    .hero-balance {
-      padding: 18px 16px;
-      background:
-        linear-gradient(180deg, rgba(255, 77, 0, 0.06) 0%, rgba(20, 20, 20, 1) 100%);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-      margin-bottom: 14px;
-    }
-
-    .kpi-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .hero-value {
-      font-family: var(--font-mono);
-      font-size: clamp(26px, 6.5vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 4px 0 8px;
-    }
-
-    .hero-meta {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 680px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-    }
-
-    .kpi-value {
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 700;
-      margin-top: 4px;
-      word-break: break-word;
-    }
-
-    .text-green { color: var(--green); }
-    .text-red { color: var(--red); }
-    .text-amber { color: var(--amber); }
-    .text-blue { color: var(--blue); }
-    .text-accent { color: var(--accent); }
-    .text-muted { color: var(--text-muted); }
-
-    /* FORMS */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-      .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-      .span-2 { grid-column: span 2; }
-    }
-
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
     .input, .select, .textarea {
-      width: 100%;
-      background: #0d0d0d;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 10px 12px;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s;
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; font-size: 13px; font-family: var(--font-sans); outline: none;
     }
     .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
-    .textarea { resize: vertical; min-height: 76px; }
-    .select option { background: #141414; color: var(--text); }
+    .textarea { resize: vertical; min-height: 70px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    /* FILTER TOOLBAR */
-    .toolbar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .toolbar-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .toolbar-row .input { flex: 1; min-width: 160px; }
-
-    .chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .chip {
-      flex-shrink: 0;
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      transition: all 0.15s;
-    }
-    .chip:hover { color: var(--text); border-color: var(--border-strong); }
-    .chip.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: #ff8c5a;
-    }
-
-    /* LIST ITEMS */
-    .list { display: flex; flex-direction: column; gap: 10px; }
-
-    .item-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      transition: border-color 0.15s;
-    }
-    .item-card:hover { border-color: var(--border-strong); }
-    .item-card.clickable { cursor: pointer; }
-
-    .item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .item-title {
-      font-weight: 600;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .item-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .item-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #202020;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      border-radius: 3px;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: 1px solid var(--border-strong);
-      color: var(--text-muted);
-      background: var(--surface-2);
-      white-space: nowrap;
-    }
-    .badge.green { border-color: var(--green-border); background: var(--green-bg); color: var(--green); }
-    .badge.amber { border-color: var(--amber-border); background: var(--amber-bg); color: var(--amber); }
-    .badge.red { border-color: var(--red-border); background: var(--red-bg); color: var(--red); }
-    .badge.blue { border-color: var(--blue-border); background: var(--blue-bg); color: var(--blue); }
-    .badge.orange { border-color: rgba(255, 77, 0, 0.45); background: var(--accent-soft); color: #ff8c5a; }
-
-    /* PROGRESS BAR */
-    .progress-track {
-      height: 5px;
-      background: #242424;
-      border-radius: 3px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.25s ease;
-    }
-    .progress-fill.done { background: var(--green); }
-
-    /* HAMILTON ALLOCATION */
-    .alloc-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #202020;
-    }
-    .alloc-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .alloc-bar-wrap {
-      height: 4px;
-      background: #242424;
-      border-radius: 2px;
-      overflow: hidden;
-      margin-top: 5px;
-    }
-    .alloc-bar { height: 100%; background: var(--accent); }
-
-    /* CHART */
-    .chart-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-    .chart-wrap svg { display: block; width: 100%; height: auto; }
-
-    /* ACCOUNT LOGOUT ROW */
-    .account-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* EMPTY STATE */
-    .empty {
-      text-align: center;
-      padding: 28px 14px;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    /* BOTTOM NAVIGATION */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
-      background: var(--bg-bar);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      z-index: 40;
-      display: flex;
-      justify-content: center;
-    }
-
-    .bottom-nav-inner {
-      width: 100%;
-      max-width: 980px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      height: var(--nav-h);
-    }
-
-    .nav-btn {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.15s;
-    }
-    .nav-btn svg { width: 19px; height: 19px; }
-    .nav-btn.active { color: var(--text); }
-    .nav-btn.active svg { color: var(--accent); }
-    .nav-btn.active::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    /* MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
-      z-index: 80;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-    }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 20px; }
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 600px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px 10px 0 0;
-      padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
-    }
-    @media (min-width: 640px) {
-      .modal { border-radius: 8px; padding: 20px; }
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .modal-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-    }
-    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    /* CHECKBOX */
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
+      padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
       cursor: pointer;
     }
-    .check-row input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* COMMAND PALETTE */
-    .cmd-list { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; max-height: 340px; overflow-y: auto; }
-    .cmd-item {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 4px;
-      border: 1px solid transparent;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 13px;
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px;
     }
-    .cmd-item:hover { background: var(--surface-2); border-color: var(--border); }
+    .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .item-title { font-size: 14px; font-weight: 600; }
+    .item-meta { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: var(--font-mono); }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .badge {
+      display: inline-block; padding: 3px 7px; border-radius: 6px; font-size: 10px;
+      font-weight: 700; font-family: var(--font-mono); text-transform: uppercase;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(34,197,94,0.3); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(245,158,11,0.3); }
+    .badge-bad { background: var(--bad-soft); color: var(--bad); border-color: rgba(239,68,68,0.3); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(255,77,28,0.3); }
 
-    /* INVOICE PREVIEW */
-    .invoice-sheet {
-      background: #ffffff;
-      color: #111111;
-      border-radius: 6px;
-      padding: 22px;
-      font-family: var(--font-sans);
+    .empty {
+      text-align: center; padding: 24px 12px; color: var(--muted); font-size: 12px;
+      border: 1px dashed var(--border); border-radius: 8px;
     }
-    .invoice-sheet h2 { font-size: 20px; letter-spacing: -0.02em; }
-    .invoice-sheet .inv-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 2px solid #111111;
-    }
-    .invoice-sheet table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
-    .invoice-sheet th, .invoice-sheet td { padding: 8px 6px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    .invoice-sheet th.num, .invoice-sheet td.num { text-align: right; font-family: var(--font-mono); }
 
-    /* TOAST */
-    .toast-wrap {
-      position: fixed;
-      top: calc(var(--header-h) + 10px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-      width: min(92vw, 380px);
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+    .cal-dow { font-family: var(--font-mono); font-size: 10px; color: var(--muted); padding: 4px 0; }
+    .cal-day {
+      aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 7px; font-size: 12px; font-family: var(--font-mono);
+      background: var(--bg); border: 1px solid transparent; cursor: pointer; position: relative;
     }
+    .cal-day.other-month { opacity: 0.35; }
+    .cal-day.today { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+    .cal-day.selected { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+    .cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin-top: 2px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: rgba(20, 22, 26, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 10px 4px; background: none; border: none; color: var(--muted);
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.05em;
+      text-transform: uppercase; cursor: pointer; border-top: 2px solid transparent;
+    }
+    .nav-btn.active { color: var(--text); border-top-color: var(--accent); }
+    .nav-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+    .auth-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .auth-card {
+      width: 100%; max-width: 380px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-align: center;
+    }
+    .auth-card h1 { font-size: 20px; font-weight: 800; margin: 12px 0 6px; }
+    .auth-card p { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.72);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-title { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
     .toast {
-      background: #181818;
-      border: 1px solid var(--border-strong);
-      border-left: 3px solid var(--accent);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 4px;
-      font-size: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%);
+      z-index: 80; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px;
+      font-size: 12px; font-weight: 600; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
-    .toast.success { border-left-color: var(--green); }
-    .toast.error { border-left-color: var(--red); }
+    .toast.show { display: block; }
 
-    /* PRINT */
-    @media print {
-      body * { visibility: hidden !important; }
-      #print-area, #print-area * { visibility: visible !important; }
-      #print-area {
-        position: fixed;
-        inset: 0;
-        background: #ffffff;
-        padding: 20px;
-      }
-      .no-print { display: none !important; }
+    .account-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
+    .account-email { font-family: var(--font-mono); font-size: 12px; color: var(--muted); word-break: break-all; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <div class="toast-wrap" id="toast-wrap"></div>
-
-  <!-- AUTH SCREEN -->
-  <section id="auth-screen">
+  <div id="auth-view" class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-brand">
-        <img src="./strider-logo.svg" alt="strider.tech" />
-        <div class="auth-brand-name">strider.tech</div>
-      </div>
-      <div class="auth-title"><span class="sq"></span><span>AKSES DASHBOARD</span></div>
-      <p class="auth-sub">Masuk untuk mengelola order, mutasi keuangan, dan komponen project secara real-time.</p>
-
-      <button id="btn-google-login" class="btn-google" type="button">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-        </svg>
-        <span>Masuk dengan Google</span>
-      </button>
-
-      <div class="auth-divider">atau email</div>
-
-      <form id="email-auth-form" class="form-grid" autocomplete="on">
-        <div class="field">
-          <label for="auth-email">Email</label>
-          <input id="auth-email" class="input" type="email" placeholder="nama@email.com" required />
-        </div>
-        <div class="field">
-          <label for="auth-password">Password</label>
-          <input id="auth-password" class="input" type="password" placeholder="Minimal 6 karakter" minlength="6" required />
-        </div>
-        <button id="btn-email-submit" class="btn-primary btn-block" type="submit">Masuk</button>
-        <button id="btn-toggle-auth-mode" type="button" class="mono text-muted" style="font-size:11px;text-align:center;margin-top:4px;">
-          Belum punya akun? Daftar
-        </button>
-      </form>
-
-      <div id="auth-error" class="auth-error hidden"></div>
+      <svg class="brand-logo" style="width:44px;height:44px;margin:0 auto;" viewBox="0 0 64 64" fill="none">
+        <rect width="64" height="64" rx="12" fill="#1c1f25"/>
+        <path d="M18 18H46V26H27V29H44V46H18V38H36V35H18V18Z" fill="#f3f4f6"/>
+        <rect x="38" y="18" width="8" height="8" fill="#ff4d1c"/>
+      </svg>
+      <h1>strider<span style="color:var(--accent)">.tech</span></h1>
+      <p>Masuk dengan akun Google untuk mengakses buku besar order, mutasi keuangan, dan komponen project secara real-time.</p>
+      <button id="btn-google-login" class="btn btn-primary btn-block" type="button">Masuk dengan Google</button>
     </div>
-  </section>
+  </div>
 
-  <!-- MAIN APP -->
-  <div id="app-shell" class="hidden">
+  <div id="app-view" class="hidden">
     <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <img src="./strider-logo.svg" alt="strider.tech" />
-          <span class="brand-name">strider.tech</span>
-          <span id="conn-pill" class="status-pill"><span class="dot"></span><span id="conn-text">LIVE</span></span>
-        </div>
-        <div class="topbar-actions">
-          <button id="btn-open-cmd" class="btn-cmd" type="button" title="Command Palette">⌘K</button>
-          <button id="btn-header-new-order" class="btn-primary" type="button">+ ORDER</button>
-        </div>
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="12" fill="#1c1f25"/>
+          <path d="M18 18H46V26H27V29H44V46H18V38H36V35H18V18Z" fill="#f3f4f6"/>
+          <rect x="38" y="18" width="8" height="8" fill="#ff4d1c"/>
+        </svg>
+        <div class="brand-name">strider<span>.tech</span></div>
+        <span id="live-indicator" class="live-pill"><span class="live-dot"></span>LIVE</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-open-order-modal" class="btn btn-primary btn-sm" type="button">+ ORDER</button>
       </div>
     </header>
 
-    <main class="app-main">
-      <!-- TAB: RINGKAS -->
-      <section id="tab-ringkas" class="tab-view">
-        <div class="hero-balance">
-          <div class="kpi-label">Saldo Bersih (Kas Tersedia)</div>
-          <div id="kpi-saldo-bersih" class="hero-value">Rp0</div>
-          <div class="hero-meta">
-            <span>Masuk: <strong id="kpi-total-masuk" class="text-green">Rp0</strong></span>
-            <span>Keluar: <strong id="kpi-total-keluar" class="text-red">Rp0</strong></span>
-          </div>
-        </div>
-
+    <main class="container">
+      <section id="tab-ringkas" class="tab-pane active">
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Order Aktif</div>
-            <div id="kpi-order-aktif" class="kpi-value">0</div>
+          <div class="kpi">
+            <div class="kpi-label">Pemasukan</div>
+            <div id="kpi-income" class="kpi-val ok">Rp 0</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Total Piutang</div>
-            <div id="kpi-piutang" class="kpi-value text-amber">Rp0</div>
+          <div class="kpi">
+            <div class="kpi-label">Pengeluaran</div>
+            <div id="kpi-expense" class="kpi-val bad">Rp 0</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Masuk Bulan Ini</div>
-            <div id="kpi-bulan-masuk" class="kpi-value text-green">Rp0</div>
+          <div class="kpi">
+            <div class="kpi-label">Saldo Bersih</div>
+            <div id="kpi-net" class="kpi-val">Rp 0</div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Keluar Bulan Ini</div>
-            <div id="kpi-bulan-keluar" class="kpi-value text-red">Rp0</div>
+          <div class="kpi">
+            <div class="kpi-label">Piutang Aktif</div>
+            <div id="kpi-receivable" class="kpi-val warn">Rp 0</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <div class="section-title"><span class="sq"></span><span>Alokasi Saldo (Hamilton)</span></div>
-            <span class="mono text-dim" style="font-size:10px;">BULAT PRESISI 100%</span>
-          </div>
-          <div id="hamilton-list"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="section-title"><span class="sq"></span><span>Arus Kas 6 Bulan</span></div>
-            <div class="mono" style="font-size:10px;display:flex;gap:10px;">
-              <span class="text-green">■ MASUK</span>
-              <span class="text-accent">■ KELUAR</span>
-            </div>
-          </div>
-          <div id="cashflow-chart" class="chart-wrap"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="section-title"><span class="sq"></span><span>Deadline Terdekat</span></div>
-            <button type="button" class="btn-secondary btn-sm" data-goto-tab="order">Lihat Semua</button>
-          </div>
-          <div id="upcoming-orders-list" class="list"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="section-title"><span class="sq"></span><span>Komponen Perlu Dibeli</span></div>
-            <button type="button" class="btn-secondary btn-sm" data-goto-tab="alat">Kelola</button>
-          </div>
-          <div id="pending-components-list" class="list"></div>
-        </div>
-      </section>
-
-      <!-- TAB: ORDER -->
-      <section id="tab-order" class="tab-view hidden">
-        <div class="card-header" style="margin-bottom:10px;">
-          <div class="section-title"><span class="sq"></span><span>Manajemen Order</span></div>
-          <button type="button" class="btn-primary btn-sm" id="btn-order-new">+ Tambah Order</button>
-        </div>
-
-        <div class="toolbar">
-          <div class="toolbar-row">
-            <input id="order-search" class="input" type="search" placeholder="Cari judul project, klien, kategori..." />
-          </div>
-          <div id="order-status-chips" class="chips"></div>
-        </div>
-
-        <div id="orders-list" class="list"></div>
-      </section>
-
-      <!-- TAB: MUTASI -->
-      <section id="tab-mutasi" class="tab-view hidden">
-        <div class="card-header" style="margin-bottom:10px;">
-          <div class="section-title"><span class="sq"></span><span>Buku Besar Mutasi</span></div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn-secondary btn-sm" id="btn-export-csv">Ekspor CSV</button>
-            <button type="button" class="btn-secondary btn-sm" id="btn-new-income">+ Masuk</button>
-            <button type="button" class="btn-primary btn-sm" id="btn-new-expense">+ Keluar</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
-          <div class="kpi-card">
-            <div class="kpi-label">Masuk</div>
-            <div id="mutasi-sum-in" class="kpi-value text-green" style="font-size:14px;">Rp0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Keluar</div>
-            <div id="mutasi-sum-out" class="kpi-value text-red" style="font-size:14px;">Rp0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Bersih</div>
-            <div id="mutasi-sum-net" class="kpi-value" style="font-size:14px;">Rp0</div>
-          </div>
-        </div>
-
-        <div class="toolbar">
-          <div class="toolbar-row">
-            <input id="mutasi-search" class="input" type="search" placeholder="Cari keterangan, kategori, project..." />
-            <input id="mutasi-month" class="input" type="month" style="flex:0 0 155px;" />
-          </div>
-          <div id="mutasi-type-chips" class="chips"></div>
-        </div>
-
-        <div id="mutasi-list" class="list"></div>
-      </section>
-
-      <!-- TAB: ALAT (KOMPONEN PROJECT) -->
-      <section id="tab-alat" class="tab-view hidden">
-        <div class="card-header" style="margin-bottom:10px;">
-          <div>
-            <div class="section-title"><span class="sq"></span><span>Komponen Project</span></div>
-            <div class="section-sub">Catat, edit, filter, dan pantau status komponen per project.</div>
-          </div>
-          <button type="button" class="btn-primary btn-sm" id="btn-new-component">+ Komponen</button>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Total Item</div>
-            <div id="comp-kpi-count" class="kpi-value">0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Total Nilai</div>
-            <div id="comp-kpi-total" class="kpi-value">Rp0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Sudah Dibeli</div>
-            <div id="comp-kpi-bought" class="kpi-value text-green">Rp0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Belum Dibeli</div>
-            <div id="comp-kpi-pending" class="kpi-value text-amber">Rp0</div>
-          </div>
-        </div>
-
-        <div class="toolbar">
-          <div class="toolbar-row">
-            <input id="comp-search" class="input" type="search" placeholder="Cari nama komponen, supplier, catatan..." />
-            <select id="comp-project-filter" class="select" style="flex:0 0 190px;">
-              <option value="all">Semua Project</option>
-            </select>
-          </div>
-          <div id="comp-status-chips" class="chips"></div>
-        </div>
-
-        <div id="components-list" class="list"></div>
-      </section>
-
-      <!-- TAB: AKUN -->
-      <section id="tab-akun" class="tab-view hidden">
-        <div class="card">
-          <div class="card-header">
+          <div class="card-head">
             <div>
-              <div class="section-title"><span class="sq"></span><span>Identitas Usaha, Rekening &amp; Invoice</span></div>
-              <div class="section-sub">Tersimpan otomatis ke akun Anda</div>
+              <div class="card-title">Ringkasan Project</div>
+              <div class="card-sub">Rekap status order & komponen saat ini</div>
             </div>
-            <span id="settings-save-badge" class="mono text-dim" style="font-size:10px;">TERSIMPAN</span>
           </div>
+          <div class="kpi-grid" style="margin-bottom:0;">
+            <div class="kpi" style="background:var(--bg);">
+              <div class="kpi-label">Order Aktif</div>
+              <div id="kpi-active-orders" class="kpi-val">0</div>
+            </div>
+            <div class="kpi" style="background:var(--bg);">
+              <div class="kpi-label">Order Selesai</div>
+              <div id="kpi-done-orders" class="kpi-val ok">0</div>
+            </div>
+          </div>
+        </div>
 
-          <form id="settings-form" class="form-grid cols-2">
-            <div class="field">
-              <label for="set-brandName">Nama Brand</label>
-              <input id="set-brandName" class="input" type="text" placeholder="strider.tech" />
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Kalender Deadline</div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="cal-prev" class="btn btn-sm" type="button">&lt;</button>
+              <span id="cal-label" class="mono" style="font-size:11px;min-width:100px;text-align:center;">-</span>
+              <button id="cal-next" class="btn btn-sm" type="button">&gt;</button>
             </div>
-            <div class="field">
-              <label for="set-ownerName">Nama Pemilik / Penanggung Jawab</label>
-              <input id="set-ownerName" class="input" type="text" placeholder="Nama lengkap" />
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div id="cal-day-detail" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <section id="tab-order" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Daftar Order</div>
+              <div class="card-sub">Kelola seluruh order & status pembayaran</div>
             </div>
-            <div class="field">
-              <label for="set-phone">No. WhatsApp Bisnis</label>
-              <input id="set-phone" class="input" type="tel" placeholder="08xxxxxxxxxx" />
+            <button id="btn-add-order-2" class="btn btn-primary btn-sm" type="button">+ Baru</button>
+          </div>
+          <div class="chips" id="order-filter-chips">
+            <button class="chip active" data-filter="ALL" type="button">Semua</button>
+            <button class="chip" data-filter="Proses" type="button">Proses</button>
+            <button class="chip" data-filter="Revisi" type="button">Revisi</button>
+            <button class="chip" data-filter="Selesai" type="button">Selesai</button>
+          </div>
+          <div id="order-list" class="list"></div>
+        </div>
+      </section>
+
+      <section id="tab-mutasi" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Catat Mutasi</div>
+              <div class="card-sub">Pemasukan atau pengeluaran kas langsung</div>
             </div>
-            <div class="field">
-              <label for="set-email">Email Bisnis / Invoice</label>
-              <input id="set-email" class="input" type="email" placeholder="email@bisnis.com" />
+          </div>
+          <form id="form-mutasi">
+            <div class="row-2">
+              <div class="form-group">
+                <label class="form-label">Jenis</label>
+                <select id="mut-type" class="select" required>
+                  <option value="income">Pemasukan</option>
+                  <option value="expense">Pengeluaran</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nominal (Rp)</label>
+                <input id="mut-amount" class="input mono" type="number" min="1" required placeholder="0" />
+              </div>
             </div>
-            <div class="field span-2">
-              <label for="set-address">Kota / Alamat Singkat</label>
-              <input id="set-address" class="input" type="text" placeholder="Kota Padang, Sumatera Barat" />
+            <div class="row-2">
+              <div class="form-group">
+                <label class="form-label">Tanggal</label>
+                <input id="mut-date" class="input mono" type="date" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kategori</label>
+                <input id="mut-cat" class="input" type="text" placeholder="DP / Pelunasan / Komponen" />
+              </div>
             </div>
-            <div class="field">
-              <label for="set-bankName">Bank / E-Wallet</label>
-              <input id="set-bankName" class="input" type="text" placeholder="BCA / Mandiri / BSI / SeaBank" />
+            <div class="form-group">
+              <label class="form-label">Deskripsi</label>
+              <input id="mut-desc" class="input" type="text" required placeholder="Contoh: Pembayaran tahap 1" />
             </div>
-            <div class="field">
-              <label for="set-bankAccount">Nomor Rekening</label>
-              <input id="set-bankAccount" class="input mono" type="text" placeholder="1234567890" />
-            </div>
-            <div class="field span-2">
-              <label for="set-bankHolder">Atas Nama Rekening</label>
-              <input id="set-bankHolder" class="input" type="text" placeholder="Nama pemilik rekening" />
-            </div>
-            <div class="field span-2">
-              <label for="set-invoiceNote">Catatan Footer Invoice</label>
-              <textarea id="set-invoiceNote" class="textarea" placeholder="Terima kasih atas kepercayaan Anda. Pembayaran dikonfirmasi melalui WhatsApp."></textarea>
-            </div>
-            <div class="span-2" style="display:flex;justify-content:flex-end;">
-              <button type="submit" class="btn-primary">Simpan Pengaturan</button>
-            </div>
+            <button class="btn btn-primary btn-block" type="submit">Simpan Mutasi</button>
           </form>
         </div>
 
         <div class="card">
-          <div class="card-header">
+          <div class="card-head">
+            <div class="card-title">Riwayat Mutasi</div>
+          </div>
+          <div class="chips" id="mutasi-filter-chips">
+            <button class="chip active" data-filter="ALL" type="button">Semua</button>
+            <button class="chip" data-filter="income" type="button">Pemasukan</button>
+            <button class="chip" data-filter="expense" type="button">Pengeluaran</button>
+          </div>
+          <div id="mutasi-list" class="list"></div>
+        </div>
+      </section>
+
+      <section id="tab-alat" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
             <div>
-              <div class="section-title"><span class="sq"></span><span>Pos Alokasi Saldo (Hamilton)</span></div>
-              <div class="section-sub">Total persentase wajib 100%</div>
+              <div class="card-title">Komponen Project</div>
+              <div class="card-sub">Pantau pembelian, stok, dan biaya komponen tiap project</div>
             </div>
-            <span id="alloc-total-badge" class="badge green">TOTAL 100%</span>
+            <button id="btn-open-comp-modal" class="btn btn-primary btn-sm" type="button">+ Komponen</button>
           </div>
-          <form id="alloc-form" class="form-grid cols-2"></form>
-          <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-            <button type="submit" form="alloc-form" class="btn-secondary">Simpan Alokasi</button>
+          <div class="chips" id="comp-filter-chips">
+            <button class="chip active" data-filter="ALL" type="button">Semua</button>
+            <button class="chip" data-filter="Perlu Beli" type="button">Perlu Beli</button>
+            <button class="chip" data-filter="Dipesan" type="button">Dipesan</button>
+            <button class="chip" data-filter="Tersedia" type="button">Tersedia</button>
           </div>
+          <div id="comp-list" class="list"></div>
+        </div>
+      </section>
+
+      <section id="tab-akun" class="tab-pane">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Identitas Usaha, Rekening & Invoice</div>
+              <div class="card-sub">Tersimpan otomatis ke Firestore</div>
+            </div>
+          </div>
+          <form id="form-settings">
+            <div class="form-group">
+              <label class="form-label">Nama Brand</label>
+              <input id="set-brand" class="input" type="text" placeholder="strider.tech" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nama Pemilik / Penanggung Jawab</label>
+              <input id="set-owner" class="input" type="text" placeholder="Muhamad Ilham" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor WhatsApp / Kontak</label>
+              <input id="set-phone" class="input mono" type="text" placeholder="08xxxxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Bank & Nomor Rekening</label>
+              <input id="set-bank" class="input mono" type="text" placeholder="BCA / Mandiri / E-Wallet" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Catatan Footer Invoice</label>
+              <textarea id="set-note" class="textarea" placeholder="Terima kasih atas kerja samanya."></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Simpan Pengaturan</button>
+          </form>
         </div>
 
         <div class="card">
           <div class="account-row">
-            <div style="min-width:0;">
-              <div class="kpi-label">Akun Aktif</div>
-              <div id="active-account-email" class="mono truncate" style="font-size:13px;margin-top:2px;">-</div>
+            <div>
+              <div class="form-label" style="margin-bottom:2px;">Akun Aktif</div>
+              <div id="active-user-email" class="account-email">-</div>
             </div>
-            <button id="btn-logout" class="btn-danger" type="button">Keluar</button>
+            <button id="btn-logout" class="btn btn-danger" type="button">KELUAR</button>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="bottom-nav" aria-label="Navigasi utama">
-      <div class="bottom-nav-inner">
-        <button type="button" class="nav-btn active" data-tab="ringkas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>RINGKAS</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="order">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
-          <span>ORDER</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="mutasi">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <span>MUTASI</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="alat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
-          <span>ALAT</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="akun">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          <span>AKUN</span>
-        </button>
-      </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="ringkas" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        RINGKAS
+      </button>
+      <button class="nav-btn" data-tab="order" type="button">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        ORDER
+      </button>
+      <button class="nav-btn" data-tab="mutasi" type="button">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        MUTASI
+      </button>
+      <button class="nav-btn" data-tab="alat" type="button">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        ALAT
+      </button>
+      <button class="nav-btn" data-tab="akun" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        AKUN
+      </button>
     </nav>
   </div>
 
-  <!-- MODAL ROOT -->
-  <div id="modal-root" class="hidden"></div>
-  <div id="print-area" class="hidden"></div>
+  <div id="modal-order" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div id="modal-order-title" class="modal-title">Tambah Order</div>
+        <button class="btn btn-sm" data-close="modal-order" type="button">Tutup</button>
+      </div>
+      <form id="form-order">
+        <input id="ord-id" type="hidden" />
+        <div class="form-group">
+          <label class="form-label">Judul Project / Order</label>
+          <input id="ord-title" class="input" type="text" required placeholder="Contoh: Sistem Monitoring IoT" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label class="form-label">Klien</label>
+            <input id="ord-client" class="input" type="text" required placeholder="Nama klien" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="ord-status" class="select">
+              <option value="Proses">Proses</option>
+              <option value="Revisi">Revisi</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label class="form-label">Harga Total (Rp)</label>
+            <input id="ord-price" class="input mono" type="number" min="0" required placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sudah Dibayar (Rp)</label>
+            <input id="ord-paid" class="input mono" type="number" min="0" value="0" placeholder="0" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Deadline</label>
+          <input id="ord-deadline" class="input mono" type="date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Catatan</label>
+          <textarea id="ord-note" class="textarea" placeholder="Detail singkat pengerjaan"></textarea>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Simpan Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-comp" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div id="modal-comp-title" class="modal-title">Tambah Komponen</div>
+        <button class="btn btn-sm" data-close="modal-comp" type="button">Tutup</button>
+      </div>
+      <form id="form-comp">
+        <input id="comp-id" type="hidden" />
+        <div class="form-group">
+          <label class="form-label">Nama Komponen</label>
+          <input id="comp-name" class="input" type="text" required placeholder="Contoh: ESP32-C3 Super Mini" />
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label class="form-label">Project / Order</label>
+            <input id="comp-project" class="input" type="text" placeholder="Nama project" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select id="comp-status" class="select">
+              <option value="Perlu Beli">Perlu Beli</option>
+              <option value="Dipesan">Dipesan</option>
+              <option value="Tersedia">Tersedia</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label class="form-label">Jumlah (Qty)</label>
+            <input id="comp-qty" class="input mono" type="number" min="1" value="1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Harga Satuan (Rp)</label>
+            <input id="comp-price" class="input mono" type="number" min="0" value="0" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Catatan / Toko</label>
+          <input id="comp-note" class="input" type="text" placeholder="Opsional" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Simpan Komponen</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
 
   <script type="module">
-    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore,
-      initializeFirestore,
-      persistentLocalCache,
-      persistentMultipleTabManager,
-      collection,
-      doc,
-      addDoc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot
-    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+      getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCwOuECnaX3C_rcAUeZq6aAmDzV0EMasMc",
       authDomain: "strider-tech.firebaseapp.com",
       projectId: "strider-tech",
       storageBucket: "strider-tech.firebasestorage.app",
-      messagingSenderId: "272497499351",
-      appId: "1:272497499351:web:8720108572e70a9b1de492"
+      appId: "1:000000000000:web:stridertech"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    let db;
-    try {
-      db = initializeFirestore(app, {
-        localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-      });
-    } catch {
-      db = getFirestore(app);
-    }
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-    // Constants
-    const ORDER_STATUSES = ['Baru', 'Dikerjakan', 'Revisi', 'Selesai', 'Lunas', 'Batal'];
-    const ORDER_CATEGORIES = ['IoT / Hardware', 'Web App', 'Mobile App', '3D / CAD', 'Skripsi / Jurnal', 'Lainnya'];
-    const EXPENSE_CATEGORIES = ['Komponen / Bahan', 'PCB / Manufaktur', 'Software / Hosting', 'Operasional', 'Transport / Logistik', 'Marketing', 'Lainnya'];
-    const COMP_CATEGORIES = ['Mikrokontroler', 'Sensor', 'Aktuator', 'Power / Baterai', 'PCB / Konektor', 'Enclosure / Mekanik', 'Lainnya'];
-    const COMP_STATUSES = ['Rencana', 'Dipesan', 'Dibeli', 'Terpasang'];
+    let currentUser = null;
+    let unsubs = [];
+    let orders = [];
+    let payments = [];
+    let expenses = [];
+    let components = [];
+    let orderFilter = "ALL";
+    let mutasiFilter = "ALL";
+    let compFilter = "ALL";
+    let calCursor = new Date();
+    let selectedDateStr = toISODate(new Date());
 
-    const DEFAULT_ALLOCATIONS = [
-      { key: 'operasional', label: 'Operasional & Modal', pct: 30 },
-      { key: 'tabungan', label: 'Tabungan & Darurat', pct: 30 },
-      { key: 'rnd', label: 'R&D / Alat Kerja', pct: 20 },
-      { key: 'pribadi', label: 'Pribadi', pct: 20 }
-    ];
-
-    const DEFAULT_SETTINGS = {
-      brandName: 'strider.tech',
-      ownerName: '',
-      phone: '',
-      email: '',
-      address: '',
-      bankName: '',
-      bankAccount: '',
-      bankHolder: '',
-      invoiceNote: 'Terima kasih atas kepercayaan Anda. Harap kirim bukti transfer setelah melakukan pembayaran.',
-      allocations: DEFAULT_ALLOCATIONS
-    };
-
-    // State
-    const state = {
-      user: null,
-      authMode: 'login',
-      activeTab: 'ringkas',
-      orders: [],
-      payments: [],
-      expenses: [],
-      components: [],
-      settings: { ...DEFAULT_SETTINGS, allocations: DEFAULT_ALLOCATIONS.map(a => ({ ...a })) },
-      unsubs: [],
-      filters: {
-        orderSearch: '',
-        orderStatus: 'Semua',
-        mutasiSearch: '',
-        mutasiType: 'Semua',
-        mutasiMonth: '',
-        compSearch: '',
-        compProject: 'all',
-        compStatus: 'Semua'
-      },
-      synced: false,
-      saveTimer: null
-    };
-
-    // Helpers
-    const $ = (sel, root = document) => root.querySelector(sel);
-    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-
-    function esc(v) {
-      return String(v ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function toInt(v) {
-      const n = Number(String(v ?? '').replace(/[^\d.-]/g, ''));
-      if (!Number.isFinite(n)) return 0;
-      return Math.max(0, Math.min(1000000000000, Math.round(n)));
-    }
-
-    function fmtRp(n) {
-      const num = Math.round(Number(n) || 0);
-      const sign = num < 0 ? '-' : '';
-      return sign + 'Rp' + Math.abs(num).toLocaleString('id-ID');
-    }
-
-    function todayISO() {
-      const d = new Date();
+    const $ = (id) => document.getElementById(id);
+    const fmtRp = (n) => "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
+    function toISODate(d) {
       const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
       return `${y}-${m}-${day}`;
     }
-
-    function thisMonthISO() {
-      return todayISO().slice(0, 7);
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
     }
-
-    function fmtDate(iso) {
-      if (!iso) return '-';
-      const parts = String(iso).slice(0, 10).split('-');
-      if (parts.length !== 3) return iso;
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-      const mi = parseInt(parts[1], 10) - 1;
-      return `${parts[2]} ${months[mi] || parts[1]} ${parts[0]}`;
-    }
-
-    function toast(msg, type = 'info') {
-      const wrap = $('#toast-wrap');
-      const el = document.createElement('div');
-      el.className = `toast ${type}`;
+    function showToast(msg) {
+      const el = $("toast");
       el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s';
-        setTimeout(() => el.remove(), 260);
-      }, 2800);
+      el.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => el.classList.remove("show"), 2600);
     }
+    function openModal(id) { $(id).classList.add("open"); }
+    function closeModal(id) { $(id).classList.remove("open"); }
 
-    function setConnStatus(mode) {
-      const pill = $('#conn-pill');
-      const txt = $('#conn-text');
-      if (!navigator.onLine || mode === 'offline') {
-        pill.className = 'status-pill offline';
-        txt.textContent = 'OFFLINE';
-      } else if (mode === 'sync') {
-        pill.className = 'status-pill sync';
-        txt.textContent = 'SYNC';
+    $("mut-date").value = toISODate(new Date());
+
+    function updateOnlineStatus() {
+      const pill = $("live-indicator");
+      if (navigator.onLine) {
+        pill.classList.remove("offline");
+        pill.innerHTML = '<span class="live-dot"></span>LIVE';
       } else {
-        pill.className = 'status-pill';
-        txt.textContent = 'LIVE';
+        pill.classList.add("offline");
+        pill.innerHTML = '<span class="live-dot"></span>OFFLINE';
       }
     }
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+    updateOnlineStatus();
 
-    window.addEventListener('online', () => setConnStatus(state.synced ? 'live' : 'sync'));
-    window.addEventListener('offline', () => setConnStatus('offline'));
-
-    function statusBadgeClass(s) {
-      switch (s) {
-        case 'Lunas':
-        case 'Dibeli':
-        case 'Terpasang':
-          return 'green';
-        case 'Selesai':
-        case 'Dipesan':
-          return 'blue';
-        case 'Dikerjakan':
-        case 'Revisi':
-        case 'Rencana':
-          return 'amber';
-        case 'Batal':
-          return 'red';
-        case 'Baru':
-          return 'orange';
-        default:
-          return '';
-      }
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    // Hamilton / Largest Remainder Method for exact integer balance allocation
-    function allocateHamilton(totalAmount, buckets) {
-      const positiveTotal = Math.max(0, Math.round(totalAmount));
-      const clean = (Array.isArray(buckets) && buckets.length ? buckets : DEFAULT_ALLOCATIONS)
-        .map(b => ({ key: b.key, label: b.label, pct: Math.max(0, Number(b.pct) || 0) }));
-      const sumPct = clean.reduce((a, b) => a + b.pct, 0) || 100;
-
-      const raw = clean.map((b, idx) => {
-        const exact = (positiveTotal * b.pct) / sumPct;
-        const floored = Math.floor(exact);
-        return { ...b, idx, amount: floored, rem: exact - floored };
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === `tab-${target}`));
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
-      let remainder = positiveTotal - raw.reduce((a, b) => a + b.amount, 0);
-      raw.slice().sort((a, b) => b.rem - a.rem || a.idx - b.idx).forEach(item => {
-        if (remainder > 0) {
-          raw[item.idx].amount += 1;
-          remainder -= 1;
-        }
-      });
-      return raw;
-    }
+    });
 
-    // Normalize legacy docs cleanly
-    function normOrder(id, d) {
-      return {
-        id,
-        title: d.title || d.projectTitle || d.name || 'Order Tanpa Judul',
-        client: d.client || d.clientName || '-',
-        phone: d.phone || d.contact || d.whatsapp || '',
-        category: d.category || 'Lainnya',
-        price: toInt(d.price ?? d.total ?? d.amount ?? 0),
-        deadline: d.deadline || '',
-        status: ORDER_STATUSES.includes(d.status) ? d.status : 'Baru',
-        notes: d.notes || '',
-        createdAt: d.createdAt || '',
-        updatedAt: d.updatedAt || ''
-      };
-    }
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach((bg) => {
+      bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+    });
 
-    function normPayment(id, d) {
-      return {
-        id,
-        orderId: d.orderId || '',
-        orderTitle: d.orderTitle || d.title || d.description || 'Pemasukan',
-        amount: toInt(d.amount ?? 0),
-        date: d.date || todayISO(),
-        method: d.method || d.type || 'Transfer',
-        notes: d.notes || '',
-        createdAt: d.createdAt || ''
-      };
-    }
-
-    function normExpense(id, d) {
-      return {
-        id,
-        title: d.title || d.description || d.name || 'Pengeluaran',
-        category: d.category || 'Lainnya',
-        amount: toInt(d.amount ?? 0),
-        date: d.date || todayISO(),
-        orderId: d.orderId || '',
-        projectName: d.projectName || '',
-        notes: d.notes || '',
-        createdAt: d.createdAt || ''
-      };
-    }
-
-    function normComponent(id, d) {
-      const qty = Math.max(1, toInt(d.qty ?? d.quantity ?? 1));
-      const unitPrice = toInt(d.unitPrice ?? d.price ?? 0);
-      return {
-        id,
-        name: d.name || d.title || 'Komponen',
-        orderId: d.orderId || '',
-        projectName: d.projectName || (d.orderId ? '' : 'Umum / Stok'),
-        category: d.category || 'Lainnya',
-        qty,
-        unitPrice,
-        supplier: d.supplier || d.store || d.link || '',
-        status: COMP_STATUSES.includes(d.status) ? d.status : 'Rencana',
-        notes: d.notes || '',
-        createdAt: d.createdAt || ''
-      };
-    }
-
-    function getOrderPaid(orderId) {
-      return state.payments
-        .filter(p => p.orderId === orderId)
-        .reduce((sum, p) => sum + toInt(p.amount), 0);
-    }
-
-    function getOrderNameById(orderId) {
-      if (!orderId) return 'Umum / Stok';
-      const o = state.orders.find(x => x.id === orderId);
-      return o ? o.title : 'Project Terhapus';
-    }
-
-    // AUTH LOGIC
-    function showAuthError(err) {
-      const box = $('#auth-error');
-      let msg = 'Gagal masuk. Silakan coba lagi.';
-      const code = err?.code || '';
-      if (code === 'auth/unauthorized-domain') {
-        msg = 'Domain ini belum diizinkan pada pengaturan autentikasi.';
-      } else if (code === 'auth/popup-blocked') {
-        msg = 'Popup login diblokir browser. Mencoba alihkan halaman...';
-      } else if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-        msg = 'Email atau password tidak sesuai.';
-      } else if (code === 'auth/email-already-in-use') {
-        msg = 'Email tersebut sudah terdaftar. Silakan pilih Masuk.';
-      } else if (code === 'auth/weak-password') {
-        msg = 'Password minimal 6 karakter.';
-      } else if (code === 'auth/network-request-failed') {
-        msg = 'Koneksi internet bermasalah.';
-      } else if (err?.message) {
-        msg = err.message;
-      }
-      box.textContent = msg;
-      box.classList.remove('hidden');
-    }
-
-    $('#btn-google-login').addEventListener('click', async () => {
-      $('#auth-error').classList.add('hidden');
-      const provider = new GoogleAuthProvider();
+    $("btn-google-login").addEventListener("click", async () => {
       try {
         await signInWithPopup(auth, provider);
       } catch (err) {
-        if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
-          showAuthError(err);
-          await signInWithRedirect(auth, provider);
-        } else if (err?.code !== 'auth/popup-closed-by-user') {
-          showAuthError(err);
-        }
+        showToast("Gagal masuk: " + (err.message || err.code));
       }
     });
-
-    getRedirectResult(auth).catch(err => {
-      if (err && err.code !== 'auth/popup-closed-by-user') showAuthError(err);
-    });
-
-    $('#btn-toggle-auth-mode').addEventListener('click', () => {
-      state.authMode = state.authMode === 'login' ? 'register' : 'login';
-      $('#btn-email-submit').textContent = state.authMode === 'login' ? 'Masuk' : 'Daftar Akun';
-      $('#btn-toggle-auth-mode').textContent = state.authMode === 'login'
-        ? 'Belum punya akun? Daftar'
-        : 'Sudah punya akun? Masuk';
-      $('#auth-error').classList.add('hidden');
-    });
-
-    $('#email-auth-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      $('#auth-error').classList.add('hidden');
-      const email = $('#auth-email').value.trim();
-      const pass = $('#auth-password').value;
-      const btn = $('#btn-email-submit');
-      btn.disabled = true;
+    $("btn-logout").addEventListener("click", async () => {
       try {
-        if (state.authMode === 'login') {
-          await signInWithEmailAndPassword(auth, email, pass);
-        } else {
-          await createUserWithEmailAndPassword(auth, email, pass);
-        }
+        await signOut(auth);
       } catch (err) {
-        showAuthError(err);
-      } finally {
-        btn.disabled = false;
+        showToast("Gagal keluar: " + err.message);
       }
     });
 
-    $('#btn-logout').addEventListener('click', async () => {
-      if (!confirm('Keluar dari akun ini?')) return;
-      cleanupListeners();
-      await signOut(auth);
-      toast('Berhasil keluar', 'success');
-    });
-
-    function cleanupListeners() {
-      state.unsubs.forEach(u => { try { u(); } catch {} });
-      state.unsubs = [];
-      state.synced = false;
-    }
-
-    function attachListeners(uid) {
-      cleanupListeners();
-      setConnStatus('sync');
-
-      const handleErr = (err) => {
-        if (err?.code === 'permission-denied') {
-          toast('Akses database ditolak. Periksa aturan keamanan akun.', 'error');
-        } else {
-          toast('Gangguan sinkronisasi data.', 'error');
-        }
-        setConnStatus('offline');
-      };
-
-      const markLive = () => {
-        state.synced = true;
-        setConnStatus(navigator.onLine ? 'live' : 'offline');
-      };
-
-      state.unsubs.push(onSnapshot(collection(db, 'users', uid, 'orders'), (snap) => {
-        state.orders = snap.docs
-          .map(d => normOrder(d.id, d.data()))
-          .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-        markLive();
-        renderAll();
-      }, handleErr));
-
-      state.unsubs.push(onSnapshot(collection(db, 'users', uid, 'payments'), (snap) => {
-        state.payments = snap.docs
-          .map(d => normPayment(d.id, d.data()))
-          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
-        markLive();
-        renderAll();
-      }, handleErr));
-
-      state.unsubs.push(onSnapshot(collection(db, 'users', uid, 'expenses'), (snap) => {
-        state.expenses = snap.docs
-          .map(d => normExpense(d.id, d.data()))
-          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
-        markLive();
-        renderAll();
-      }, handleErr));
-
-      state.unsubs.push(onSnapshot(collection(db, 'users', uid, 'components'), (snap) => {
-        state.components = snap.docs
-          .map(d => normComponent(d.id, d.data()))
-          .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
-        markLive();
-        renderAll();
-      }, handleErr));
-
-      state.unsubs.push(onSnapshot(doc(db, 'users', uid, 'settings', 'config'), (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          state.settings = {
-            ...DEFAULT_SETTINGS,
-            ...data,
-            allocations: Array.isArray(data.allocations) && data.allocations.length
-              ? data.allocations
-              : DEFAULT_ALLOCATIONS.map(a => ({ ...a }))
-          };
-        } else {
-          state.settings = {
-            ...DEFAULT_SETTINGS,
-            email: state.user?.email || '',
-            allocations: DEFAULT_ALLOCATIONS.map(a => ({ ...a }))
-          };
-        }
-        fillSettingsForm();
-        renderAll();
-      }, handleErr));
+    function clearListeners() {
+      unsubs.forEach((fn) => { try { fn(); } catch {} });
+      unsubs = [];
     }
 
     onAuthStateChanged(auth, (user) => {
-      state.user = user;
-      if (user) {
-        $('#auth-screen').classList.add('hidden');
-        $('#app-shell').classList.remove('hidden');
-        $('#active-account-email').textContent = user.email || '-';
-        attachListeners(user.uid);
-      } else {
-        cleanupListeners();
-        $('#app-shell').classList.add('hidden');
-        $('#auth-screen').classList.remove('hidden');
+      clearListeners();
+      currentUser = user;
+      if (!user) {
+        $("auth-view").classList.remove("hidden");
+        $("app-view").classList.add("hidden");
+        orders = []; payments = []; expenses = []; components = [];
+        renderAll();
+        return;
+      }
+      $("auth-view").classList.add("hidden");
+      $("app-view").classList.remove("hidden");
+      $("active-user-email").textContent = user.email || "-";
+      subscribeUserData(user.uid);
+    });
+
+    function subscribeUserData(uid) {
+      const base = `users/${uid}`;
+
+      unsubs.push(onSnapshot(collection(db, `${base}/orders`), (snap) => {
+        orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.deadline || "").localeCompare(a.deadline || ""));
+        renderAll();
+      }, (e) => console.warn("orders:", e.message)));
+
+      unsubs.push(onSnapshot(collection(db, `${base}/payments`), (snap) => {
+        payments = snap.docs.map((d) => ({ id: d.id, type: "income", ...d.data() }));
+        renderAll();
+      }, (e) => console.warn("payments:", e.message)));
+
+      unsubs.push(onSnapshot(collection(db, `${base}/expenses`), (snap) => {
+        expenses = snap.docs.map((d) => ({ id: d.id, type: "expense", ...d.data() }));
+        renderAll();
+      }, (e) => console.warn("expenses:", e.message)));
+
+      unsubs.push(onSnapshot(collection(db, `${base}/components`), (snap) => {
+        components = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderComponents();
+      }, (e) => console.warn("components:", e.message)));
+
+      unsubs.push(onSnapshot(doc(db, `${base}/settings/config`), (snap) => {
+        if (!snap.exists()) return;
+        const s = snap.data();
+        $("set-brand").value = s.brand || "";
+        $("set-owner").value = s.owner || "";
+        $("set-phone").value = s.phone || "";
+        $("set-bank").value = s.bank || "";
+        $("set-note").value = s.note || "";
+      }, (e) => console.warn("settings:", e.message)));
+    }
+
+    function bindChips(containerId, cb) {
+      $(containerId).querySelectorAll(".chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          $(containerId).querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x === c));
+          cb(c.dataset.filter);
+        });
+      });
+    }
+    bindChips("order-filter-chips", (f) => { orderFilter = f; renderOrders(); });
+    bindChips("mutasi-filter-chips", (f) => { mutasiFilter = f; renderMutasi(); });
+    bindChips("comp-filter-chips", (f) => { compFilter = f; renderComponents(); });
+
+    function openOrderModal(ord = null) {
+      $("modal-order-title").textContent = ord ? "Edit Order" : "Tambah Order";
+      $("ord-id").value = ord ? ord.id : "";
+      $("ord-title").value = ord ? (ord.title || "") : "";
+      $("ord-client").value = ord ? (ord.client || "") : "";
+      $("ord-status").value = ord ? (ord.status || "Proses") : "Proses";
+      $("ord-price").value = ord ? (ord.price ?? 0) : "";
+      $("ord-paid").value = ord ? (ord.paid ?? 0) : 0;
+      $("ord-deadline").value = ord ? (ord.deadline || "") : "";
+      $("ord-note").value = ord ? (ord.note || "") : "";
+      openModal("modal-order");
+    }
+    $("btn-open-order-modal").addEventListener("click", () => openOrderModal());
+    $("btn-add-order-2").addEventListener("click", () => openOrderModal());
+
+    $("form-order").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const id = $("ord-id").value;
+      const payload = {
+        title: $("ord-title").value.trim(),
+        client: $("ord-client").value.trim(),
+        status: $("ord-status").value,
+        price: Math.max(0, Number($("ord-price").value) || 0),
+        paid: Math.max(0, Number($("ord-paid").value) || 0),
+        deadline: $("ord-deadline").value,
+        note: $("ord-note").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        const col = collection(db, `users/${currentUser.uid}/orders`);
+        if (id) {
+          await updateDoc(doc(col, id), payload);
+          showToast("Order diperbarui");
+        } else {
+          await addDoc(col, { ...payload, createdAt: serverTimestamp() });
+          showToast("Order ditambahkan");
+        }
+        closeModal("modal-order");
+      } catch (err) {
+        showToast("Gagal simpan order: " + err.message);
       }
     });
 
-    // NAVIGATION
-    function switchTab(tab) {
-      state.activeTab = tab;
-      $$('.tab-view').forEach(el => el.classList.add('hidden'));
-      $(`#tab-${tab}`)?.classList.remove('hidden');
-      $$('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      renderAll();
+    $("form-mutasi").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const type = $("mut-type").value;
+      const payload = {
+        type,
+        amount: Math.max(0, Number($("mut-amount").value) || 0),
+        date: $("mut-date").value || toISODate(new Date()),
+        category: $("mut-cat").value.trim(),
+        description: $("mut-desc").value.trim(),
+        createdAt: serverTimestamp()
+      };
+      try {
+        const colName = type === "income" ? "payments" : "expenses";
+        await addDoc(collection(db, `users/${currentUser.uid}/${colName}`), payload);
+        $("form-mutasi").reset();
+        $("mut-date").value = toISODate(new Date());
+        showToast("Mutasi tersimpan");
+      } catch (err) {
+        showToast("Gagal simpan mutasi: " + err.message);
+      }
+    });
+
+    function openCompModal(c = null) {
+      $("modal-comp-title").textContent = c ? "Edit Komponen" : "Tambah Komponen";
+      $("comp-id").value = c ? c.id : "";
+      $("comp-name").value = c ? (c.name || "") : "";
+      $("comp-project").value = c ? (c.project || "") : "";
+      $("comp-status").value = c ? (c.status || "Perlu Beli") : "Perlu Beli";
+      $("comp-qty").value = c ? (c.qty || 1) : 1;
+      $("comp-price").value = c ? (c.price ?? 0) : 0;
+      $("comp-note").value = c ? (c.note || "") : "";
+      openModal("modal-comp");
     }
+    $("btn-open-comp-modal").addEventListener("click", () => openCompModal());
 
-    $$('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-    $$('[data-goto-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.gotoTab)));
+    $("form-comp").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const id = $("comp-id").value;
+      const payload = {
+        name: $("comp-name").value.trim(),
+        project: $("comp-project").value.trim(),
+        status: $("comp-status").value,
+        qty: Math.max(1, Number($("comp-qty").value) || 1),
+        price: Math.max(0, Number($("comp-price").value) || 0),
+        note: $("comp-note").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        const col = collection(db, `users/${currentUser.uid}/components`);
+        if (id) {
+          await updateDoc(doc(col, id), payload);
+          showToast("Komponen diperbarui");
+        } else {
+          await addDoc(col, { ...payload, createdAt: serverTimestamp() });
+          showToast("Komponen ditambahkan");
+        }
+        closeModal("modal-comp");
+      } catch (err) {
+        showToast("Gagal simpan komponen: " + err.message);
+      }
+    });
 
-    // RENDER ALL
+    $("form-settings").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      try {
+        await setDoc(doc(db, `users/${currentUser.uid}/settings/config`), {
+          brand: $("set-brand").value.trim(),
+          owner: $("set-owner").value.trim(),
+          phone: $("set-phone").value.trim(),
+          bank: $("set-bank").value.trim(),
+          note: $("set-note").value.trim(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast("Pengaturan tersimpan");
+      } catch (err) {
+        showToast("Gagal simpan pengaturan: " + err.message);
+      }
+    });
+
     function renderAll() {
-      renderRingkas();
+      const totalIncome = payments.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const totalExpense = expenses.reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const net = totalIncome - totalExpense;
+      const receivable = orders.reduce((a, o) => a + Math.max(0, (Number(o.price) || 0) - (Number(o.paid) || 0)), 0);
+      const activeCount = orders.filter((o) => o.status !== "Selesai").length;
+      const doneCount = orders.filter((o) => o.status === "Selesai").length;
+
+      $("kpi-income").textContent = fmtRp(totalIncome);
+      $("kpi-expense").textContent = fmtRp(totalExpense);
+      $("kpi-net").textContent = fmtRp(net);
+      $("kpi-receivable").textContent = fmtRp(receivable);
+      $("kpi-active-orders").textContent = String(activeCount);
+      $("kpi-done-orders").textContent = String(doneCount);
+
       renderOrders();
       renderMutasi();
       renderComponents();
-      renderAllocInputs();
+      renderCalendar();
     }
 
-    // RENDER RINGKAS
-    function renderRingkas() {
-      const totalIn = state.payments.reduce((s, p) => s + toInt(p.amount), 0);
-      const totalOut = state.expenses.reduce((s, e) => s + toInt(e.amount), 0);
-      const balance = totalIn - totalOut;
-
-      const curMonth = thisMonthISO();
-      const monthIn = state.payments.filter(p => (p.date || '').startsWith(curMonth)).reduce((s, p) => s + toInt(p.amount), 0);
-      const monthOut = state.expenses.filter(e => (e.date || '').startsWith(curMonth)).reduce((s, e) => s + toInt(e.amount), 0);
-
-      const activeOrders = state.orders.filter(o => !['Lunas', 'Batal'].includes(o.status));
-      const piutang = state.orders
-        .filter(o => o.status !== 'Batal')
-        .reduce((s, o) => s + Math.max(0, o.price - getOrderPaid(o.id)), 0);
-
-      $('#kpi-saldo-bersih').textContent = fmtRp(balance);
-      $('#kpi-saldo-bersih').className = 'hero-value ' + (balance < 0 ? 'text-red' : '');
-      $('#kpi-total-masuk').textContent = fmtRp(totalIn);
-      $('#kpi-total-keluar').textContent = fmtRp(totalOut);
-      $('#kpi-order-aktif').textContent = String(activeOrders.length);
-      $('#kpi-piutang').textContent = fmtRp(piutang);
-      $('#kpi-bulan-masuk').textContent = fmtRp(monthIn);
-      $('#kpi-bulan-keluar').textContent = fmtRp(monthOut);
-
-      // Hamilton Allocation
-      const allocs = allocateHamilton(balance, state.settings.allocations);
-      $('#hamilton-list').innerHTML = allocs.map(a => `
-        <div class="alloc-row">
-          <div style="flex:1;min-width:0;">
-            <div style="display:flex;justify-content:space-between;gap:8px;">
-              <span style="font-size:13px;font-weight:500;">${esc(a.label)}</span>
-              <span class="mono text-muted" style="font-size:11px;">${a.pct}%</span>
-            </div>
-            <div class="alloc-bar-wrap"><div class="alloc-bar" style="width:${Math.min(100, a.pct)}%"></div></div>
-          </div>
-          <div class="mono" style="font-size:13px;font-weight:700;white-space:nowrap;">${fmtRp(a.amount)}</div>
-        </div>
-      `).join('');
-
-      // 6-Month Cashflow Chart (inline SVG)
-      renderCashflowChart();
-
-      // Upcoming orders
-      const upcoming = state.orders
-        .filter(o => !['Selesai', 'Lunas', 'Batal'].includes(o.status))
-        .slice()
-        .sort((a, b) => (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31'))
-        .slice(0, 5);
-
-      $('#upcoming-orders-list').innerHTML = upcoming.length
-        ? upcoming.map(o => {
-            const paid = getOrderPaid(o.id);
-            const remain = Math.max(0, o.price - paid);
-            return `
-              <div class="item-card clickable" data-open-order="${esc(o.id)}">
-                <div class="item-top">
-                  <div style="min-width:0;">
-                    <div class="item-title truncate">${esc(o.title)}</div>
-                    <div class="item-sub">${esc(o.client)} · Deadline: <span class="mono">${esc(fmtDate(o.deadline))}</span></div>
-                  </div>
-                  <span class="badge ${statusBadgeClass(o.status)}">${esc(o.status)}</span>
-                </div>
-                <div class="item-bottom mono" style="font-size:11px;">
-                  <span class="text-muted">Harga: ${fmtRp(o.price)}</span>
-                  <span class="${remain > 0 ? 'text-amber' : 'text-green'}">${remain > 0 ? 'Sisa ' + fmtRp(remain) : 'LUNAS'}</span>
-                </div>
-              </div>
-            `;
-          }).join('')
-        : '<div class="empty">Tidak ada order aktif dengan deadline berjalan.</div>';
-
-      $$('[data-open-order]', $('#upcoming-orders-list')).forEach(el =>
-        el.addEventListener('click', () => openOrderDetail(el.dataset.openOrder))
-      );
-
-      // Pending components
-      const pendingComps = state.components.filter(c => c.status === 'Rencana' || c.status === 'Dipesan').slice(0, 5);
-      $('#pending-components-list').innerHTML = pendingComps.length
-        ? pendingComps.map(c => `
-            <div class="item-card clickable" data-edit-comp="${esc(c.id)}">
-              <div class="item-top">
-                <div style="min-width:0;">
-                  <div class="item-title truncate">${esc(c.name)} <span class="mono text-muted" style="font-size:12px;">×${c.qty}</span></div>
-                  <div class="item-sub">${esc(c.projectName || getOrderNameById(c.orderId))}</div>
-                </div>
-                <span class="badge ${statusBadgeClass(c.status)}">${esc(c.status)}</span>
-              </div>
-              <div class="item-bottom mono" style="font-size:11px;">
-                <span class="text-muted">${esc(c.supplier || c.category)}</span>
-                <strong>${fmtRp(c.qty * c.unitPrice)}</strong>
-              </div>
-            </div>
-          `).join('')
-        : '<div class="empty">Semua komponen sudah dibeli / terpasang.</div>';
-
-      $$('[data-edit-comp]', $('#pending-components-list')).forEach(el =>
-        el.addEventListener('click', () => {
-          const c = state.components.find(x => x.id === el.dataset.editComp);
-          if (c) openComponentModal(c);
-        })
-      );
-    }
-
-    function renderCashflowChart() {
-      const now = new Date();
-      const months = [];
-      const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-        const inc = state.payments.filter(p => (p.date || '').startsWith(key)).reduce((s, p) => s + toInt(p.amount), 0);
-        const exp = state.expenses.filter(e => (e.date || '').startsWith(key)).reduce((s, e) => s + toInt(e.amount), 0);
-        months.push({ key, label: labels[d.getMonth()], inc, exp });
-      }
-      const maxVal = Math.max(100000, ...months.flatMap(m => [m.inc, m.exp]));
-      const W = 540, H = 175, padL = 12, padR = 12, padT = 14, padB = 28;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-      const groupW = plotW / months.length;
-      const barW = Math.min(20, groupW * 0.28);
-
-      const gridLines = [0, 0.5, 1].map(t => {
-        const y = padT + plotH * (1 - t);
-        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#222222" stroke-width="1"/>`;
-      }).join('');
-
-      const bars = months.map((m, i) => {
-        const cx = padL + groupW * i + groupW / 2;
-        const hIn = Math.max(m.inc > 0 ? 3 : 0, (m.inc / maxVal) * plotH);
-        const hEx = Math.max(m.exp > 0 ? 3 : 0, (m.exp / maxVal) * plotH);
-        const yIn = padT + plotH - hIn;
-        const yEx = padT + plotH - hEx;
-        return `
-          <rect x="${cx - barW - 2}" y="${yIn}" width="${barW}" height="${hIn}" rx="2" fill="#4ade80">
-            <title>${m.label} Masuk: ${fmtRp(m.inc)}</title>
-          </rect>
-          <rect x="${cx + 2}" y="${yEx}" width="${barW}" height="${hEx}" rx="2" fill="#ff4d00">
-            <title>${m.label} Keluar: ${fmtRp(m.exp)}</title>
-          </rect>
-          <text x="${cx}" y="${H - 8}" text-anchor="middle" fill="#9ca3af" font-size="11" font-family="JetBrains Mono, monospace">${m.label}</text>
-        `;
-      }).join('');
-
-      $('#cashflow-chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik arus kas 6 bulan">${gridLines}${bars}</svg>`;
-    }
-
-    // RENDER ORDERS
     function renderOrders() {
-      const chips = ['Semua', ...ORDER_STATUSES];
-      $('#order-status-chips').innerHTML = chips.map(s => `
-        <button type="button" class="chip ${state.filters.orderStatus === s ? 'active' : ''}" data-ostatus="${esc(s)}">${esc(s)}</button>
-      `).join('');
-      $$('[data-ostatus]', $('#order-status-chips')).forEach(btn =>
-        btn.addEventListener('click', () => {
-          state.filters.orderStatus = btn.dataset.ostatus;
-          renderOrders();
-        })
-      );
-
-      const q = state.filters.orderSearch.trim().toLowerCase();
-      const filtered = state.orders.filter(o => {
-        if (state.filters.orderStatus !== 'Semua' && o.status !== state.filters.orderStatus) return false;
-        if (!q) return true;
-        return `${o.title} ${o.client} ${o.category} ${o.notes}`.toLowerCase().includes(q);
-      });
-
-      $('#orders-list').innerHTML = filtered.length
-        ? filtered.map(o => {
-            const paid = getOrderPaid(o.id);
-            const remain = Math.max(0, o.price - paid);
-            const pct = o.price > 0 ? Math.min(100, Math.round((paid / o.price) * 100)) : 0;
-            const compCount = state.components.filter(c => c.orderId === o.id).length;
-            return `
-              <div class="item-card clickable" data-open-order="${esc(o.id)}">
-                <div class="item-top">
-                  <div style="min-width:0;">
-                    <div class="item-title truncate">${esc(o.title)}</div>
-                    <div class="item-sub">${esc(o.client)} · ${esc(o.category)} ${compCount ? `· ${compCount} komponen` : ''}</div>
-                  </div>
-                  <span class="badge ${statusBadgeClass(o.status)}">${esc(o.status)}</span>
-                </div>
-                <div class="progress-track"><div class="progress-fill ${pct >= 100 ? 'done' : ''}" style="width:${pct}%"></div></div>
-                <div class="item-bottom mono" style="font-size:11px;">
-                  <div>
-                    <span class="text-muted">${fmtRp(paid)} / ${fmtRp(o.price)}</span>
-                    ${remain > 0 ? `<span class="text-amber"> · Sisa ${fmtRp(remain)}</span>` : '<span class="text-green"> · Lunas</span>'}
-                  </div>
-                  <span class="text-dim">${o.deadline ? fmtDate(o.deadline) : 'Tanpa DL'}</span>
-                </div>
-              </div>
-            `;
-          }).join('')
-        : '<div class="empty">Belum ada order sesuai filter. Klik <strong>+ ORDER</strong> untuk menambah.</div>';
-
-      $$('[data-open-order]', $('#orders-list')).forEach(el =>
-        el.addEventListener('click', () => openOrderDetail(el.dataset.openOrder))
-      );
-    }
-
-    // RENDER MUTASI
-    function renderMutasi() {
-      const types = ['Semua', 'Masuk', 'Keluar'];
-      $('#mutasi-type-chips').innerHTML = types.map(t => `
-        <button type="button" class="chip ${state.filters.mutasiType === t ? 'active' : ''}" data-mtype="${esc(t)}">${esc(t)}</button>
-      `).join('');
-      $$('[data-mtype]', $('#mutasi-type-chips')).forEach(btn =>
-        btn.addEventListener('click', () => {
-          state.filters.mutasiType = btn.dataset.mtype;
-          renderMutasi();
-        })
-      );
-
-      const q = state.filters.mutasiSearch.trim().toLowerCase();
-      const month = state.filters.mutasiMonth;
-
-      const entries = [
-        ...state.payments.map(p => ({
-          kind: 'in',
-          id: p.id,
-          date: p.date || '',
-          title: p.orderTitle || getOrderNameById(p.orderId),
-          subtitle: p.method + (p.notes ? ' · ' + p.notes : ''),
-          amount: toInt(p.amount),
-          raw: p
-        })),
-        ...state.expenses.map(e => ({
-          kind: 'out',
-          id: e.id,
-          date: e.date || '',
-          title: e.title,
-          subtitle: e.category + (e.projectName ? ' · ' + e.projectName : '') + (e.notes ? ' · ' + e.notes : ''),
-          amount: toInt(e.amount),
-          raw: e
-        }))
-      ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-      const filtered = entries.filter(en => {
-        if (state.filters.mutasiType === 'Masuk' && en.kind !== 'in') return false;
-        if (state.filters.mutasiType === 'Keluar' && en.kind !== 'out') return false;
-        if (month && !(en.date || '').startsWith(month)) return false;
-        if (q && !`${en.title} ${en.subtitle}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      const sumIn = filtered.filter(x => x.kind === 'in').reduce((s, x) => s + x.amount, 0);
-      const sumOut = filtered.filter(x => x.kind === 'out').reduce((s, x) => s + x.amount, 0);
-      const sumNet = sumIn - sumOut;
-      $('#mutasi-sum-in').textContent = fmtRp(sumIn);
-      $('#mutasi-sum-out').textContent = fmtRp(sumOut);
-      $('#mutasi-sum-net').textContent = fmtRp(sumNet);
-      $('#mutasi-sum-net').className = 'kpi-value ' + (sumNet < 0 ? 'text-red' : 'text-green');
-
-      $('#mutasi-list').innerHTML = filtered.length
-        ? filtered.map(en => `
-            <div class="item-card clickable" data-edit-tx="${en.kind}:${esc(en.id)}">
-              <div class="item-top">
-                <div style="min-width:0;">
-                  <div class="item-title truncate">${esc(en.title)}</div>
-                  <div class="item-sub truncate">${esc(en.subtitle)}</div>
-                </div>
-                <div style="text-align:right;flex-shrink:0;">
-                  <div class="mono ${en.kind === 'in' ? 'text-green' : 'text-red'}" style="font-weight:700;font-size:13px;">
-                    ${en.kind === 'in' ? '+' : '-'}${fmtRp(en.amount)}
-                  </div>
-                  <div class="mono text-dim" style="font-size:10px;margin-top:2px;">${fmtDate(en.date)}</div>
-                </div>
-              </div>
-            </div>
-          `).join('')
-        : '<div class="empty">Belum ada transaksi mutasi untuk filter ini.</div>';
-
-      $$('[data-edit-tx]', $('#mutasi-list')).forEach(el => {
-        el.addEventListener('click', () => {
-          const [kind, id] = el.dataset.editTx.split(':');
-          if (kind === 'in') {
-            const p = state.payments.find(x => x.id === id);
-            if (p) openPaymentModal(p);
-          } else {
-            const ex = state.expenses.find(x => x.id === id);
-            if (ex) openExpenseModal(ex);
-          }
-        });
-      });
-    }
-
-    // RENDER COMPONENTS (TAB ALAT)
-    function renderComponents() {
-      const sel = $('#comp-project-filter');
-      const prevVal = state.filters.compProject;
-      sel.innerHTML = `<option value="all">Semua Project</option><option value="__general__">Umum / Stok</option>` +
-        state.orders.map(o => `<option value="${esc(o.id)}">${esc(o.title)}</option>`).join('');
-      if ([...sel.options].some(opt => opt.value === prevVal)) {
-        sel.value = prevVal;
-      } else {
-        sel.value = 'all';
-        state.filters.compProject = 'all';
-      }
-
-      const statuses = ['Semua', ...COMP_STATUSES];
-      $('#comp-status-chips').innerHTML = statuses.map(s => `
-        <button type="button" class="chip ${state.filters.compStatus === s ? 'active' : ''}" data-cstatus="${esc(s)}">${esc(s)}</button>
-      `).join('');
-      $$('[data-cstatus]', $('#comp-status-chips')).forEach(btn =>
-        btn.addEventListener('click', () => {
-          state.filters.compStatus = btn.dataset.cstatus;
-          renderComponents();
-        })
-      );
-
-      const q = state.filters.compSearch.trim().toLowerCase();
-      const filtered = state.components.filter(c => {
-        if (state.filters.compProject === '__general__' && c.orderId) return false;
-        if (state.filters.compProject !== 'all' && state.filters.compProject !== '__general__' && c.orderId !== state.filters.compProject) return false;
-        if (state.filters.compStatus !== 'Semua' && c.status !== state.filters.compStatus) return false;
-        if (q && !`${c.name} ${c.projectName} ${c.category} ${c.supplier} ${c.notes}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      const totalVal = filtered.reduce((s, c) => s + c.qty * c.unitPrice, 0);
-      const boughtVal = filtered.filter(c => c.status === 'Dibeli' || c.status === 'Terpasang').reduce((s, c) => s + c.qty * c.unitPrice, 0);
-      const pendingVal = totalVal - boughtVal;
-
-      $('#comp-kpi-count').textContent = String(filtered.length);
-      $('#comp-kpi-total').textContent = fmtRp(totalVal);
-      $('#comp-kpi-bought').textContent = fmtRp(boughtVal);
-      $('#comp-kpi-pending').textContent = fmtRp(pendingVal);
-
-      $('#components-list').innerHTML = filtered.length
-        ? filtered.map(c => {
-            const sub = c.qty * c.unitPrice;
-            const projLabel = c.orderId ? (getOrderNameById(c.orderId) || c.projectName) : (c.projectName || 'Umum / Stok');
-            return `
-              <div class="item-card">
-                <div class="item-top">
-                  <div style="min-width:0;">
-                    <div class="item-title truncate">${esc(c.name)}</div>
-                    <div class="item-sub">${esc(projLabel)} · ${esc(c.category)} ${c.supplier ? `· ${esc(c.supplier)}` : ''}</div>
-                    ${c.notes ? `<div class="item-sub text-dim" style="margin-top:3px;">${esc(c.notes)}</div>` : ''}
-                  </div>
-                  <button type="button" class="badge ${statusBadgeClass(c.status)}" data-cycle-comp="${esc(c.id)}" title="Klik untuk ganti status" style="cursor:pointer;">
-                    ${esc(c.status)} ↻
-                  </button>
-                </div>
-                <div class="item-bottom">
-                  <div class="mono" style="font-size:12px;">
-                    <span class="text-muted">${c.qty} × ${fmtRp(c.unitPrice)} =</span>
-                    <strong> ${fmtRp(sub)}</strong>
-                  </div>
-                  <div style="display:flex;gap:6px;">
-                    <button type="button" class="btn-secondary btn-sm" data-edit-comp-btn="${esc(c.id)}">Edit</button>
-                    <button type="button" class="btn-danger btn-sm" data-del-comp-btn="${esc(c.id)}">Hapus</button>
-                  </div>
-                </div>
-              </div>
-            `;
-          }).join('')
-        : '<div class="empty">Belum ada data komponen project. Klik <strong>+ Komponen</strong> untuk mencatat.</div>';
-
-      $$('[data-cycle-comp]', $('#components-list')).forEach(btn =>
-        btn.addEventListener('click', async () => {
-          const comp = state.components.find(x => x.id === btn.dataset.cycleComp);
-          if (!comp || !state.user) return;
-          const idx = COMP_STATUSES.indexOf(comp.status);
-          const next = COMP_STATUSES[(idx + 1) % COMP_STATUSES.length];
-          try {
-            await updateDoc(doc(db, 'users', state.user.uid, 'components', comp.id), {
-              status: next,
-              updatedAt: new Date().toISOString()
-            });
-            toast(`Status diubah ke ${next}`, 'success');
-          } catch {
-            toast('Gagal memperbarui status komponen.', 'error');
-          }
-        })
-      );
-
-      $$('[data-edit-comp-btn]', $('#components-list')).forEach(btn =>
-        btn.addEventListener('click', () => {
-          const comp = state.components.find(x => x.id === btn.dataset.editCompBtn);
-          if (comp) openComponentModal(comp);
-        })
-      );
-
-      $$('[data-del-comp-btn]', $('#components-list')).forEach(btn =>
-        btn.addEventListener('click', async () => {
-          const comp = state.components.find(x => x.id === btn.dataset.delCompBtn);
-          if (!comp || !state.user) return;
-          if (!confirm(`Hapus komponen "${comp.name}"?`)) return;
-          try {
-            await deleteDoc(doc(db, 'users', state.user.uid, 'components', comp.id));
-            toast('Komponen dihapus', 'success');
-          } catch {
-            toast('Gagal menghapus komponen.', 'error');
-          }
-        })
-      );
-    }
-
-    // SETTINGS FORM
-    function fillSettingsForm() {
-      const s = state.settings;
-      $('#set-brandName').value = s.brandName || '';
-      $('#set-ownerName').value = s.ownerName || '';
-      $('#set-phone').value = s.phone || '';
-      $('#set-email').value = s.email || '';
-      $('#set-address').value = s.address || '';
-      $('#set-bankName').value = s.bankName || '';
-      $('#set-bankAccount').value = s.bankAccount || '';
-      $('#set-bankHolder').value = s.bankHolder || '';
-      $('#set-invoiceNote').value = s.invoiceNote || '';
-    }
-
-    async function persistSettings(patch) {
-      if (!state.user) return;
-      $('#settings-save-badge').textContent = 'MENYIMPAN...';
-      try {
-        await setDoc(doc(db, 'users', state.user.uid, 'settings', 'config'), {
-          ...state.settings,
-          ...patch,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-        $('#settings-save-badge').textContent = 'TERSIMPAN';
-      } catch {
-        $('#settings-save-badge').textContent = 'GAGAL';
-        toast('Gagal menyimpan pengaturan.', 'error');
-      }
-    }
-
-    function readSettingsFields() {
-      return {
-        brandName: $('#set-brandName').value.trim() || 'strider.tech',
-        ownerName: $('#set-ownerName').value.trim(),
-        phone: $('#set-phone').value.trim(),
-        email: $('#set-email').value.trim(),
-        address: $('#set-address').value.trim(),
-        bankName: $('#set-bankName').value.trim(),
-        bankAccount: $('#set-bankAccount').value.trim(),
-        bankHolder: $('#set-bankHolder').value.trim(),
-        invoiceNote: $('#set-invoiceNote').value.trim()
-      };
-    }
-
-    $('#settings-form').addEventListener('input', () => {
-      $('#settings-save-badge').textContent = 'BELUM DISIMPAN';
-      clearTimeout(state.saveTimer);
-      state.saveTimer = setTimeout(() => persistSettings(readSettingsFields()), 900);
-    });
-
-    $('#settings-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      clearTimeout(state.saveTimer);
-      await persistSettings(readSettingsFields());
-      toast('Identitas usaha tersimpan', 'success');
-    });
-
-    function renderAllocInputs() {
-      const form = $('#alloc-form');
-      if (form.dataset.editing === '1') return;
-      const allocs = state.settings.allocations || DEFAULT_ALLOCATIONS;
-      form.innerHTML = allocs.map((a, i) => `
-        <div class="field" style="border:1px solid var(--border);padding:10px;border-radius:4px;background:#0f0f0f;">
-          <label for="alloc-lbl-${i}">Pos ${i + 1}</label>
-          <input id="alloc-lbl-${i}" class="input" type="text" value="${esc(a.label)}" data-alloc-idx="${i}" data-alloc-field="label" />
-          <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-            <input id="alloc-pct-${i}" class="input mono" type="number" min="0" max="100" step="1" value="${esc(a.pct)}" data-alloc-idx="${i}" data-alloc-field="pct" style="width:90px;" />
-            <span class="mono text-muted" style="font-size:12px;">%</span>
-          </div>
-        </div>
-      `).join('');
-
-      const updateSumBadge = () => {
-        const total = $$('[data-alloc-field="pct"]', form).reduce((s, inp) => s + toInt(inp.value), 0);
-        const badge = $('#alloc-total-badge');
-        badge.textContent = `TOTAL ${total}%`;
-        badge.className = 'badge ' + (total === 100 ? 'green' : 'red');
-      };
-      updateSumBadge();
-      $$('input', form).forEach(inp => inp.addEventListener('input', () => {
-        form.dataset.editing = '1';
-        updateSumBadge();
-      }));
-    }
-
-    $('#alloc-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = $('#alloc-form');
-      const allocs = (state.settings.allocations || DEFAULT_ALLOCATIONS).map((a, i) => ({
-        key: a.key || `pos_${i}`,
-        label: $(`#alloc-lbl-${i}`)?.value.trim() || a.label,
-        pct: toInt($(`#alloc-pct-${i}`)?.value)
-      }));
-      const sum = allocs.reduce((s, a) => s + a.pct, 0);
-      if (sum !== 100) {
-        toast(`Total persentase harus 100% (saat ini ${sum}%)`, 'error');
+      const list = $("order-list");
+      const rows = orderFilter === "ALL" ? orders : orders.filter((o) => o.status === orderFilter);
+      if (!rows.length) {
+        list.innerHTML = '<div class="empty">Belum ada order pada filter ini.</div>';
         return;
       }
-      form.dataset.editing = '0';
-      await persistSettings({ allocations: allocs });
-      toast('Alokasi saldo diperbarui', 'success');
-    });
-
-    // FILTER EVENTS
-    $('#order-search').addEventListener('input', e => { state.filters.orderSearch = e.target.value; renderOrders(); });
-    $('#mutasi-search').addEventListener('input', e => { state.filters.mutasiSearch = e.target.value; renderMutasi(); });
-    $('#mutasi-month').addEventListener('change', e => { state.filters.mutasiMonth = e.target.value; renderMutasi(); });
-    $('#comp-search').addEventListener('input', e => { state.filters.compSearch = e.target.value; renderComponents(); });
-    $('#comp-project-filter').addEventListener('change', e => { state.filters.compProject = e.target.value; renderComponents(); });
-
-    // MODAL ENGINE
-    function openModal(title, bodyHtml, onMount) {
-      const root = $('#modal-root');
-      root.classList.remove('hidden');
-      root.innerHTML = `
-        <div class="modal-backdrop" id="active-backdrop">
-          <div class="modal" role="dialog" aria-modal="true">
-            <div class="modal-header">
-              <div class="section-title"><span class="sq"></span><span>${esc(title)}</span></div>
-              <button type="button" class="modal-close" id="active-modal-close" aria-label="Tutup">✕</button>
+      list.innerHTML = rows.map((o) => {
+        const sisa = Math.max(0, (Number(o.price) || 0) - (Number(o.paid) || 0));
+        const bClass = o.status === "Selesai" ? "badge-ok" : o.status === "Revisi" ? "badge-warn" : "badge-accent";
+        return `
+          <div class="item">
+            <div class="item-top">
+              <div>
+                <div class="item-title">${esc(o.title)}</div>
+                <div class="item-meta">${esc(o.client)} ${o.deadline ? "• DL " + esc(o.deadline) : ""}</div>
+              </div>
+              <span class="badge ${bClass}">${esc(o.status)}</span>
             </div>
-            <div id="active-modal-body">${bodyHtml}</div>
-          </div>
-        </div>
-      `;
-      $('#active-modal-close').addEventListener('click', closeModal);
-      $('#active-backdrop').addEventListener('click', e => { if (e.target.id === 'active-backdrop') closeModal(); });
-      if (onMount) onMount($('#active-modal-body'));
+            <div class="item-meta" style="margin-top:8px;">
+              Total: ${fmtRp(o.price)} • Dibayar: ${fmtRp(o.paid)} • Sisa: ${fmtRp(sisa)}
+            </div>
+            ${o.note ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">${esc(o.note)}</div>` : ""}
+            <div class="item-actions">
+              <button class="btn btn-sm" data-edit-ord="${o.id}" type="button">Edit</button>
+              <button class="btn btn-sm btn-danger" data-del-ord="${o.id}" type="button">Hapus</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      list.querySelectorAll("[data-edit-ord]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ord = orders.find((x) => x.id === btn.dataset.editOrd);
+          if (ord) openOrderModal(ord);
+        });
+      });
+      list.querySelectorAll("[data-del-ord]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!currentUser || !confirm("Hapus order ini?")) return;
+          await deleteDoc(doc(db, `users/${currentUser.uid}/orders`, btn.dataset.delOrd));
+          showToast("Order dihapus");
+        });
+      });
     }
 
-    function closeModal() {
-      const root = $('#modal-root');
-      root.classList.add('hidden');
-      root.innerHTML = '';
-    }
-
-    window.addEventListener('keydown', e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (state.user) openCommandPalette();
-      } else if (e.key === 'Escape') {
-        closeModal();
+    function renderMutasi() {
+      const list = $("mutasi-list");
+      const all = [...payments, ...expenses].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      const rows = mutasiFilter === "ALL" ? all : all.filter((m) => m.type === mutasiFilter);
+      if (!rows.length) {
+        list.innerHTML = '<div class="empty">Belum ada mutasi tercatat.</div>';
+        return;
       }
-    });
-
-    // ORDER CREATE/EDIT MODAL
-    function openOrderModal(existing = null) {
-      const isEdit = Boolean(existing);
-      const html = `
-        <form id="order-form" class="form-grid cols-2">
-          <div class="field span-2">
-            <label for="o-title">Judul Project</label>
-            <input id="o-title" class="input" required value="${esc(existing?.title || '')}" placeholder="Contoh: Smart Sensor Wearable ESP32" />
-          </div>
-          <div class="field">
-            <label for="o-client">Nama Klien</label>
-            <input id="o-client" class="input" required value="${esc(existing?.client || '')}" placeholder="Nama klien" />
-          </div>
-          <div class="field">
-            <label for="o-phone">No. WhatsApp</label>
-            <input id="o-phone" class="input" value="${esc(existing?.phone || '')}" placeholder="08xxxxxxxxxx" />
-          </div>
-          <div class="field">
-            <label for="o-category">Kategori</label>
-            <select id="o-category" class="select">
-              ${ORDER_CATEGORIES.map(c => `<option ${existing?.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="o-status">Status</label>
-            <select id="o-status" class="select">
-              ${ORDER_STATUSES.map(s => `<option ${existing?.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="o-price">Harga Total (Rp)</label>
-            <input id="o-price" class="input mono" type="number" min="0" required value="${existing ? existing.price : ''}" placeholder="500000" />
-          </div>
-          ${isEdit ? `
-          <div class="field">
-            <label for="o-deadline">Deadline</label>
-            <input id="o-deadline" class="input" type="date" value="${esc(existing?.deadline || '')}" />
-          </div>` : `
-          <div class="field">
-            <label for="o-dp">DP Awal (Rp, opsional)</label>
-            <input id="o-dp" class="input mono" type="number" min="0" value="" placeholder="0" />
-          </div>
-          <div class="field span-2">
-            <label for="o-deadline">Deadline</label>
-            <input id="o-deadline" class="input" type="date" value="" />
-          </div>`}
-          <div class="field span-2">
-            <label for="o-notes">Catatan / Spesifikasi</label>
-            <textarea id="o-notes" class="textarea" placeholder="Detail pengerjaan atau catatan tambahan...">${esc(existing?.notes || '')}</textarea>
-          </div>
-          <div class="modal-footer span-2" style="margin-top:4px;padding-top:12px;">
-            <button type="button" class="btn-secondary" id="o-cancel">Batal</button>
-            <button type="submit" class="btn-primary">${isEdit ? 'Simpan Perubahan' : 'Buat Order'}</button>
-          </div>
-        </form>
-      `;
-
-      openModal(isEdit ? 'Edit Order' : 'Order Baru', html, (body) => {
-        $('#o-cancel', body).addEventListener('click', closeModal);
-        $('#order-form', body).addEventListener('submit', async (e) => {
-          e.preventDefault();
-          if (!state.user) return;
-          const payload = {
-            title: $('#o-title', body).value.trim(),
-            client: $('#o-client', body).value.trim(),
-            phone: $('#o-phone', body).value.trim(),
-            category: $('#o-category', body).value,
-            status: $('#o-status', body).value,
-            price: toInt($('#o-price', body).value),
-            deadline: $('#o-deadline', body).value,
-            notes: $('#o-notes', body).value.trim(),
-            updatedAt: new Date().toISOString()
-          };
-          try {
-            if (isEdit) {
-              await updateDoc(doc(db, 'users', state.user.uid, 'orders', existing.id), payload);
-              toast('Order diperbarui', 'success');
-            } else {
-              const ref = await addDoc(collection(db, 'users', state.user.uid, 'orders'), {
-                ...payload,
-                createdAt: new Date().toISOString()
-              });
-              const dp = toInt($('#o-dp', body)?.value);
-              if (dp > 0) {
-                await addDoc(collection(db, 'users', state.user.uid, 'payments'), {
-                  orderId: ref.id,
-                  orderTitle: `DP — ${payload.title}`,
-                  amount: dp,
-                  date: todayISO(),
-                  method: 'Transfer',
-                  notes: 'Pembayaran DP awal',
-                  createdAt: new Date().toISOString()
-                });
-              }
-              toast('Order berhasil ditambahkan', 'success');
-            }
-            closeModal();
-          } catch {
-            toast('Gagal menyimpan order.', 'error');
-          }
-        });
-      });
-    }
-
-    // ORDER DETAIL MODAL
-    function openOrderDetail(orderId) {
-      const o = state.orders.find(x => x.id === orderId);
-      if (!o) return;
-      const pays = state.payments.filter(p => p.orderId === orderId);
-      const paid = pays.reduce((s, p) => s + toInt(p.amount), 0);
-      const remain = Math.max(0, o.price - paid);
-      const pct = o.price > 0 ? Math.min(100, Math.round((paid / o.price) * 100)) : 0;
-      const comps = state.components.filter(c => c.orderId === orderId);
-      const compCost = comps.reduce((s, c) => s + c.qty * c.unitPrice, 0);
-
-      const html = `
-        <div style="margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-            <div>
-              <h3 style="font-size:17px;font-weight:700;">${esc(o.title)}</h3>
-              <div class="text-muted" style="font-size:12px;">${esc(o.client)} ${o.phone ? `· ${esc(o.phone)}` : ''} · ${esc(o.category)}</div>
-            </div>
-            <span class="badge ${statusBadgeClass(o.status)}">${esc(o.status)}</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill ${pct >= 100 ? 'done' : ''}" style="width:${pct}%"></div></div>
-          <div class="kpi-grid" style="margin-top:12px;margin-bottom:8px;">
-            <div class="kpi-card"><div class="kpi-label">Harga</div><div class="kpi-value" style="font-size:14px;">${fmtRp(o.price)}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Terbayar</div><div class="kpi-value text-green" style="font-size:14px;">${fmtRp(paid)}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Sisa</div><div class="kpi-value ${remain > 0 ? 'text-amber' : 'text-green'}" style="font-size:14px;">${fmtRp(remain)}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Deadline</div><div class="kpi-value" style="font-size:13px;">${esc(fmtDate(o.deadline))}</div></div>
-          </div>
-          ${o.notes ? `<div style="font-size:12px;color:var(--text-muted);background:#0f0f0f;border:1px solid var(--border);padding:10px;border-radius:4px;white-space:pre-wrap;">${esc(o.notes)}</div>` : ''}
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <button type="button" class="btn-primary btn-sm" id="od-add-pay">+ Catat Bayar</button>
-          <button type="button" class="btn-secondary btn-sm" id="od-invoice">Invoice</button>
-          <button type="button" class="btn-secondary btn-sm" id="od-add-comp">+ Komponen</button>
-          <button type="button" class="btn-secondary btn-sm" id="od-edit">Edit</button>
-          <button type="button" class="btn-danger btn-sm" id="od-delete">Hapus</button>
-        </div>
-
-        <div style="margin-bottom:14px;">
-          <div class="kpi-label" style="margin-bottom:6px;">Riwayat Pembayaran (${pays.length})</div>
-          ${pays.length ? `<div class="list">${pays.map(p => `
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:#0f0f0f;font-size:12px;">
+      list.innerHTML = rows.map((m) => {
+        const isIn = m.type === "income";
+        return `
+          <div class="item">
+            <div class="item-top">
               <div>
-                <div>${esc(p.orderTitle)}</div>
-                <div class="text-dim mono" style="font-size:10px;">${fmtDate(p.date)} · ${esc(p.method)}</div>
+                <div class="item-title">${esc(m.description || m.category || "Mutasi")}</div>
+                <div class="item-meta">${esc(m.date || "-")} ${m.category ? "• " + esc(m.category) : ""}</div>
               </div>
-              <div class="mono text-green" style="font-weight:700;">+${fmtRp(p.amount)}</div>
+              <div class="mono" style="font-size:13px;font-weight:700;color:${isIn ? "var(--ok)" : "var(--bad)"};">
+                ${isIn ? "+" : "-"}${fmtRp(m.amount)}
+              </div>
             </div>
-          `).join('')}</div>` : '<div class="text-dim" style="font-size:12px;">Belum ada pembayaran.</div>'}
-        </div>
+            <div class="item-actions">
+              <button class="btn btn-sm btn-danger" data-del-mut="${m.id}" data-mut-type="${m.type}" type="button">Hapus</button>
+            </div>
+          </div>`;
+      }).join("");
 
-        <div>
-          <div class="kpi-label" style="margin-bottom:6px;">Komponen Terkait (${comps.length}) · Total ${fmtRp(compCost)}</div>
-          ${comps.length ? `<div class="list">${comps.map(c => `
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:4px;background:#0f0f0f;font-size:12px;">
+      list.querySelectorAll("[data-del-mut]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!currentUser || !confirm("Hapus mutasi ini?")) return;
+          const colName = btn.dataset.mutType === "income" ? "payments" : "expenses";
+          await deleteDoc(doc(db, `users/${currentUser.uid}/${colName}`, btn.dataset.delMut));
+          showToast("Mutasi dihapus");
+        });
+      });
+    }
+
+    function renderComponents() {
+      const list = $("comp-list");
+      const rows = compFilter === "ALL" ? components : components.filter((c) => c.status === compFilter);
+      if (!rows.length) {
+        list.innerHTML = '<div class="empty">Belum ada komponen project.</div>';
+        return;
+      }
+      list.innerHTML = rows.map((c) => {
+        const total = (Number(c.qty) || 1) * (Number(c.price) || 0);
+        const bClass = c.status === "Tersedia" ? "badge-ok" : c.status === "Dipesan" ? "badge-warn" : "badge-bad";
+        return `
+          <div class="item">
+            <div class="item-top">
               <div>
-                <div>${esc(c.name)} <span class="mono text-muted">×${c.qty}</span></div>
-                <span class="badge ${statusBadgeClass(c.status)}" style="margin-top:3px;">${esc(c.status)}</span>
+                <div class="item-title">${esc(c.name)}</div>
+                <div class="item-meta">${esc(c.project || "Umum")} • ${c.qty || 1}x ${fmtRp(c.price)} = ${fmtRp(total)}</div>
               </div>
-              <div class="mono">${fmtRp(c.qty * c.unitPrice)}</div>
+              <span class="badge ${bClass}">${esc(c.status)}</span>
             </div>
-          `).join('')}</div>` : '<div class="text-dim" style="font-size:12px;">Belum ada komponen dikaitkan ke project ini.</div>'}
-        </div>
-      `;
-
-      openModal('Detail Order', html, (body) => {
-        $('#od-add-pay', body).addEventListener('click', () => openPaymentModal(null, o));
-        $('#od-invoice', body).addEventListener('click', () => openInvoiceModal(o, pays, comps));
-        $('#od-add-comp', body).addEventListener('click', () => openComponentModal(null, o.id));
-        $('#od-edit', body).addEventListener('click', () => openOrderModal(o));
-        $('#od-delete', body).addEventListener('click', async () => {
-          if (!confirm(`Hapus order "${o.title}"? Riwayat pembayaran di Mutasi tidak otomatis terhapus.`)) return;
-          try {
-            await deleteDoc(doc(db, 'users', state.user.uid, 'orders', o.id));
-            toast('Order dihapus', 'success');
-            closeModal();
-          } catch {
-            toast('Gagal menghapus order.', 'error');
-          }
-        });
-      });
-    }
-
-    // PAYMENT MODAL
-    function openPaymentModal(existing = null, presetOrder = null) {
-      const isEdit = Boolean(existing);
-      const selectedOrderId = existing?.orderId || presetOrder?.id || '';
-      const remainPreset = presetOrder ? Math.max(0, presetOrder.price - getOrderPaid(presetOrder.id)) : '';
-
-      const html = `
-        <form id="pay-form" class="form-grid cols-2">
-          <div class="field span-2">
-            <label for="p-order">Kaitkan ke Order (Opsional)</label>
-            <select id="p-order" class="select">
-              <option value="">Pemasukan Umum (Tanpa Order)</option>
-              ${state.orders.map(o => `<option value="${esc(o.id)}" ${selectedOrderId === o.id ? 'selected' : ''}>${esc(o.title)} — ${esc(o.client)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field span-2">
-            <label for="p-title">Keterangan</label>
-            <input id="p-title" class="input" required value="${esc(existing?.orderTitle || (presetOrder ? `Pembayaran — ${presetOrder.title}` : ''))}" placeholder="DP / Termin / Pelunasan" />
-          </div>
-          <div class="field">
-            <label for="p-amount">Nominal (Rp)</label>
-            <input id="p-amount" class="input mono" type="number" min="0" required value="${existing ? existing.amount : remainPreset}" />
-          </div>
-          <div class="field">
-            <label for="p-date">Tanggal</label>
-            <input id="p-date" class="input" type="date" required value="${esc(existing?.date || todayISO())}" />
-          </div>
-          <div class="field">
-            <label for="p-method">Metode</label>
-            <select id="p-method" class="select">
-              ${['Transfer', 'QRIS', 'E-Wallet', 'Tunai'].map(m => `<option ${existing?.method === m ? 'selected' : ''}>${m}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="p-notes">Catatan</label>
-            <input id="p-notes" class="input" value="${esc(existing?.notes || '')}" placeholder="Opsional" />
-          </div>
-          <div class="modal-footer span-2" style="margin-top:4px;padding-top:12px;">
-            ${isEdit ? '<button type="button" class="btn-danger" id="p-del" style="margin-right:auto;">Hapus</button>' : ''}
-            <button type="button" class="btn-secondary" id="p-cancel">Batal</button>
-            <button type="submit" class="btn-primary">${isEdit ? 'Simpan' : 'Catat Pemasukan'}</button>
-          </div>
-        </form>
-      `;
-
-      openModal(isEdit ? 'Edit Pemasukan' : 'Catat Pemasukan', html, (body) => {
-        $('#p-cancel', body).addEventListener('click', closeModal);
-        if (isEdit) {
-          $('#p-del', body).addEventListener('click', async () => {
-            if (!confirm('Hapus catatan pemasukan ini?')) return;
-            await deleteDoc(doc(db, 'users', state.user.uid, 'payments', existing.id));
-            toast('Pemasukan dihapus', 'success');
-            closeModal();
-          });
-        }
-        $('#pay-form', body).addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const data = {
-            orderId: $('#p-order', body).value,
-            orderTitle: $('#p-title', body).value.trim(),
-            amount: toInt($('#p-amount', body).value),
-            date: $('#p-date', body).value || todayISO(),
-            method: $('#p-method', body).value,
-            notes: $('#p-notes', body).value.trim(),
-            updatedAt: new Date().toISOString()
-          };
-          try {
-            if (isEdit) {
-              await updateDoc(doc(db, 'users', state.user.uid, 'payments', existing.id), data);
-              toast('Pemasukan diperbarui', 'success');
-            } else {
-              await addDoc(collection(db, 'users', state.user.uid, 'payments'), { ...data, createdAt: new Date().toISOString() });
-              toast('Pemasukan dicatat', 'success');
-            }
-            closeModal();
-          } catch {
-            toast('Gagal menyimpan pemasukan.', 'error');
-          }
-        });
-      });
-    }
-
-    // EXPENSE MODAL
-    function openExpenseModal(existing = null) {
-      const isEdit = Boolean(existing);
-      const html = `
-        <form id="exp-form" class="form-grid cols-2">
-          <div class="field span-2">
-            <label for="e-title">Nama / Keperluan Pengeluaran</label>
-            <input id="e-title" class="input" required value="${esc(existing?.title || '')}" placeholder="Contoh: Beli ESP32-C3 Super Mini & PCB" />
-          </div>
-          <div class="field">
-            <label for="e-amount">Nominal (Rp)</label>
-            <input id="e-amount" class="input mono" type="number" min="0" required value="${existing ? existing.amount : ''}" />
-          </div>
-          <div class="field">
-            <label for="e-date">Tanggal</label>
-            <input id="e-date" class="input" type="date" required value="${esc(existing?.date || todayISO())}" />
-          </div>
-          <div class="field">
-            <label for="e-category">Kategori</label>
-            <select id="e-category" class="select">
-              ${EXPENSE_CATEGORIES.map(c => `<option ${existing?.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="e-order">Project Terkait (Opsional)</label>
-            <select id="e-order" class="select">
-              <option value="">Umum / Operasional</option>
-              ${state.orders.map(o => `<option value="${esc(o.id)}" ${existing?.orderId === o.id ? 'selected' : ''}>${esc(o.title)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field span-2">
-            <label for="e-notes">Catatan</label>
-            <input id="e-notes" class="input" value="${esc(existing?.notes || '')}" placeholder="Opsional" />
-          </div>
-          <div class="modal-footer span-2" style="margin-top:4px;padding-top:12px;">
-            ${isEdit ? '<button type="button" class="btn-danger" id="e-del" style="margin-right:auto;">Hapus</button>' : ''}
-            <button type="button" class="btn-secondary" id="e-cancel">Batal</button>
-            <button type="submit" class="btn-primary">${isEdit ? 'Simpan' : 'Catat Pengeluaran'}</button>
-          </div>
-        </form>
-      `;
-
-      openModal(isEdit ? 'Edit Pengeluaran' : 'Catat Pengeluaran', html, (body) => {
-        $('#e-cancel', body).addEventListener('click', closeModal);
-        if (isEdit) {
-          $('#e-del', body).addEventListener('click', async () => {
-            if (!confirm('Hapus catatan pengeluaran ini?')) return;
-            await deleteDoc(doc(db, 'users', state.user.uid, 'expenses', existing.id));
-            toast('Pengeluaran dihapus', 'success');
-            closeModal();
-          });
-        }
-        $('#exp-form', body).addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const oid = $('#e-order', body).value;
-          const data = {
-            title: $('#e-title', body).value.trim(),
-            category: $('#e-category', body).value,
-            amount: toInt($('#e-amount', body).value),
-            date: $('#e-date', body).value || todayISO(),
-            orderId: oid,
-            projectName: oid ? getOrderNameById(oid) : '',
-            notes: $('#e-notes', body).value.trim(),
-            updatedAt: new Date().toISOString()
-          };
-          try {
-            if (isEdit) {
-              await updateDoc(doc(db, 'users', state.user.uid, 'expenses', existing.id), data);
-              toast('Pengeluaran diperbarui', 'success');
-            } else {
-              await addDoc(collection(db, 'users', state.user.uid, 'expenses'), { ...data, createdAt: new Date().toISOString() });
-              toast('Pengeluaran dicatat', 'success');
-            }
-            closeModal();
-          } catch {
-            toast('Gagal menyimpan pengeluaran.', 'error');
-          }
-        });
-      });
-    }
-
-    // COMPONENT CREATE/EDIT MODAL
-    function openComponentModal(existing = null, presetOrderId = '') {
-      const isEdit = Boolean(existing);
-      const selOrder = existing?.orderId || presetOrderId || '';
-      const html = `
-        <form id="comp-form" class="form-grid cols-2">
-          <div class="field span-2">
-            <label for="c-name">Nama Komponen</label>
-            <input id="c-name" class="input" required value="${esc(existing?.name || '')}" placeholder="Contoh: ESP32-C3 Super Mini" />
-          </div>
-          <div class="field span-2">
-            <label for="c-order">Project / Order Terkait</label>
-            <select id="c-order" class="select">
-              <option value="">Umum / Stok</option>
-              ${state.orders.map(o => `<option value="${esc(o.id)}" ${selOrder === o.id ? 'selected' : ''}>${esc(o.title)} — ${esc(o.client)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="c-category">Kategori</label>
-            <select id="c-category" class="select">
-              ${COMP_CATEGORIES.map(cat => `<option ${existing?.category === cat ? 'selected' : ''}>${esc(cat)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="c-status">Status</label>
-            <select id="c-status" class="select">
-              ${COMP_STATUSES.map(st => `<option ${existing?.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="c-qty">Qty</label>
-            <input id="c-qty" class="input mono" type="number" min="1" required value="${existing ? existing.qty : 1}" />
-          </div>
-          <div class="field">
-            <label for="c-price">Harga Satuan (Rp)</label>
-            <input id="c-price" class="input mono" type="number" min="0" required value="${existing ? existing.unitPrice : ''}" placeholder="35000" />
-          </div>
-          <div class="field span-2">
-            <div class="mono text-muted" style="font-size:12px;">Subtotal otomatis: <strong id="c-subtotal" class="text-accent">Rp0</strong></div>
-          </div>
-          <div class="field span-2">
-            <label for="c-supplier">Toko / Supplier / Link</label>
-            <input id="c-supplier" class="input" value="${esc(existing?.supplier || '')}" placeholder="Contoh: Tokopedia - Nama Toko" />
-          </div>
-          <div class="field span-2">
-            <label for="c-notes">Catatan / Spesifikasi</label>
-            <textarea id="c-notes" class="textarea" placeholder="Tegangan, ukuran, pin, atau keterangan pembelian...">${esc(existing?.notes || '')}</textarea>
-          </div>
-          ${!isEdit ? `
-          <label class="check-row span-2">
-            <input id="c-log-exp" type="checkbox" />
-            <span>Catat juga sebagai Pengeluaran di tab MUTASI (jika status Dibeli / Terpasang)</span>
-          </label>` : ''}
-          <div class="modal-footer span-2" style="margin-top:4px;padding-top:12px;">
-            ${isEdit ? '<button type="button" class="btn-danger" id="c-del" style="margin-right:auto;">Hapus</button>' : ''}
-            <button type="button" class="btn-secondary" id="c-cancel">Batal</button>
-            <button type="submit" class="btn-primary">${isEdit ? 'Simpan Perubahan' : 'Tambah Komponen'}</button>
-          </div>
-        </form>
-      `;
-
-      openModal(isEdit ? 'Edit Komponen Project' : 'Tambah Komponen Project', html, (body) => {
-        const updateSub = () => {
-          const q = Math.max(1, toInt($('#c-qty', body).value));
-          const p = toInt($('#c-price', body).value);
-          $('#c-subtotal', body).textContent = fmtRp(q * p);
-        };
-        updateSub();
-        $('#c-qty', body).addEventListener('input', updateSub);
-        $('#c-price', body).addEventListener('input', updateSub);
-        $('#c-cancel', body).addEventListener('click', closeModal);
-
-        if (isEdit) {
-          $('#c-del', body).addEventListener('click', async () => {
-            if (!confirm(`Hapus komponen "${existing.name}"?`)) return;
-            await deleteDoc(doc(db, 'users', state.user.uid, 'components', existing.id));
-            toast('Komponen dihapus', 'success');
-            closeModal();
-          });
-        }
-
-        $('#comp-form', body).addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const oid = $('#c-order', body).value;
-          const data = {
-            name: $('#c-name', body).value.trim(),
-            orderId: oid,
-            projectName: oid ? getOrderNameById(oid) : 'Umum / Stok',
-            category: $('#c-category', body).value,
-            status: $('#c-status', body).value,
-            qty: Math.max(1, toInt($('#c-qty', body).value)),
-            unitPrice: toInt($('#c-price', body).value),
-            supplier: $('#c-supplier', body).value.trim(),
-            notes: $('#c-notes', body).value.trim(),
-            updatedAt: new Date().toISOString()
-          };
-          try {
-            if (isEdit) {
-              await updateDoc(doc(db, 'users', state.user.uid, 'components', existing.id), data);
-              toast('Komponen diperbarui', 'success');
-            } else {
-              await addDoc(collection(db, 'users', state.user.uid, 'components'), { ...data, createdAt: new Date().toISOString() });
-              const logExp = $('#c-log-exp', body)?.checked;
-              const subtotal = data.qty * data.unitPrice;
-              if (logExp && (data.status === 'Dibeli' || data.status === 'Terpasang') && subtotal > 0) {
-                await addDoc(collection(db, 'users', state.user.uid, 'expenses'), {
-                  title: `Komponen: ${data.name} (×${data.qty})`,
-                  category: 'Komponen / Bahan',
-                  amount: subtotal,
-                  date: todayISO(),
-                  orderId: data.orderId,
-                  projectName: data.projectName,
-                  notes: data.supplier ? `Supplier: ${data.supplier}` : '',
-                  createdAt: new Date().toISOString()
-                });
-              }
-              toast('Komponen ditambahkan', 'success');
-            }
-            closeModal();
-          } catch {
-            toast('Gagal menyimpan komponen.', 'error');
-          }
-        });
-      });
-    }
-
-    // INVOICE MODAL
-    function openInvoiceModal(o, pays, comps) {
-      const s = state.settings;
-      const paid = pays.reduce((sum, p) => sum + toInt(p.amount), 0);
-      const remain = Math.max(0, o.price - paid);
-      const invCode = `INV-${o.id.slice(0, 6).toUpperCase()}`;
-
-      const sheetHtml = `
-        <div class="invoice-sheet">
-          <div class="inv-meta">
-            <div>
-              <h2>${esc(s.brandName || 'strider.tech')}</h2>
-              <div style="font-size:12px;color:#4b5563;">
-                ${esc(s.ownerName || '')} ${s.address ? '· ' + esc(s.address) : ''}<br/>
-                ${esc(s.phone || '')} ${s.email ? '· ' + esc(s.email) : ''}
-              </div>
+            ${c.note ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">${esc(c.note)}</div>` : ""}
+            <div class="item-actions">
+              <button class="btn btn-sm" data-cycle-comp="${c.id}" type="button">Ubah Status</button>
+              <button class="btn btn-sm" data-edit-comp="${c.id}" type="button">Edit</button>
+              <button class="btn btn-sm btn-danger" data-del-comp="${c.id}" type="button">Hapus</button>
             </div>
-            <div style="text-align:right;font-family:monospace;font-size:12px;">
-              <strong>${esc(invCode)}</strong><br/>
-              Tanggal: ${fmtDate(todayISO())}<br/>
-              Status: ${remain === 0 ? 'LUNAS' : 'BELUM LUNAS'}
-            </div>
-          </div>
-          <div style="font-size:13px;margin-bottom:10px;">
-            <strong>Ditagihkan kepada:</strong><br/>
-            ${esc(o.client)} ${o.phone ? `(${esc(o.phone)})` : ''}
-          </div>
-          <table>
-            <thead>
-              <tr><th>Deskripsi</th><th class="num">Nominal</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>${esc(o.title)}</strong><br/><span style="font-size:11px;color:#6b7280;">${esc(o.category)}</span></td>
-                <td class="num">${fmtRp(o.price)}</td>
-              </tr>
-              <tr>
-                <td>Sudah Dibayar</td>
-                <td class="num">-${fmtRp(paid)}</td>
-              </tr>
-              <tr>
-                <td><strong>Sisa Tagihan</strong></td>
-                <td class="num"><strong>${fmtRp(remain)}</strong></td>
-              </tr>
-            </tbody>
-          </table>
-          ${s.bankAccount ? `
-          <div style="font-size:12px;padding:10px;background:#f3f4f6;border-radius:4px;margin-top:12px;">
-            <strong>Pembayaran Transfer:</strong><br/>
-            ${esc(s.bankName)} — <strong style="font-family:monospace;">${esc(s.bankAccount)}</strong><br/>
-            a.n. ${esc(s.bankHolder || s.ownerName || s.brandName)}
-          </div>` : ''}
-          ${s.invoiceNote ? `<p style="font-size:11px;color:#6b7280;margin-top:12px;">${esc(s.invoiceNote)}</p>` : ''}
-        </div>
-      `;
+          </div>`;
+      }).join("");
 
-      const html = `
-        ${sheetHtml}
-        <div class="modal-footer no-print">
-          <button type="button" class="btn-secondary" id="inv-copy-wa">Salin Teks WA</button>
-          <button type="button" class="btn-primary" id="inv-print">Cetak / PDF</button>
-        </div>
-      `;
-
-      openModal(`Invoice ${invCode}`, html, (body) => {
-        $('#inv-print', body).addEventListener('click', () => {
-          const printArea = $('#print-area');
-          printArea.innerHTML = sheetHtml;
-          printArea.classList.remove('hidden');
-          window.print();
-          setTimeout(() => printArea.classList.add('hidden'), 300);
+      const orderCycle = ["Perlu Beli", "Dipesan", "Tersedia"];
+      list.querySelectorAll("[data-cycle-comp]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!currentUser) return;
+          const comp = components.find((x) => x.id === btn.dataset.cycleComp);
+          if (!comp) return;
+          const next = orderCycle[(orderCycle.indexOf(comp.status) + 1) % orderCycle.length];
+          await updateDoc(doc(db, `users/${currentUser.uid}/components`, comp.id), { status: next });
         });
-        $('#inv-copy-wa', body).addEventListener('click', async () => {
-          const text = [
-            `*INVOICE ${invCode} — ${s.brandName || 'strider.tech'}*`,
-            `Klien: ${o.client}`,
-            `Project: ${o.title}`,
-            `Total: ${fmtRp(o.price)}`,
-            `Terbayar: ${fmtRp(paid)}`,
-            `Sisa Tagihan: *${fmtRp(remain)}*`,
-            s.bankAccount ? `\nTransfer ke: ${s.bankName} ${s.bankAccount} a.n. ${s.bankHolder || s.ownerName}` : '',
-            s.invoiceNote ? `\n${s.invoiceNote}` : ''
-          ].filter(Boolean).join('\n');
-          try {
-            await navigator.clipboard.writeText(text);
-            toast('Ringkasan invoice disalin', 'success');
-          } catch {
-            toast('Gagal menyalin teks.', 'error');
-          }
+      });
+      list.querySelectorAll("[data-edit-comp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const comp = components.find((x) => x.id === btn.dataset.editComp);
+          if (comp) openCompModal(comp);
+        });
+      });
+      list.querySelectorAll("[data-del-comp]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!currentUser || !confirm("Hapus komponen ini?")) return;
+          await deleteDoc(doc(db, `users/${currentUser.uid}/components`, btn.dataset.delComp));
+          showToast("Komponen dihapus");
         });
       });
     }
 
-    // EXPORT CSV
-    $('#btn-export-csv').addEventListener('click', () => {
-      const rows = [
-        ['Tanggal', 'Tipe', 'Judul/Keterangan', 'Kategori/Metode', 'Nominal', 'Catatan']
-      ];
-      state.payments.forEach(p => rows.push([p.date, 'MASUK', p.orderTitle, p.method, p.amount, p.notes]));
-      state.expenses.forEach(e => rows.push([e.date, 'KELUAR', e.title, e.category, e.amount, e.notes]));
-      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `strider-mutasi-${todayISO()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      toast('CSV mutasi diunduh', 'success');
-    });
+    $("cal-prev").addEventListener("click", () => { calCursor.setMonth(calCursor.getMonth() - 1); renderCalendar(); });
+    $("cal-next").addEventListener("click", () => { calCursor.setMonth(calCursor.getMonth() + 1); renderCalendar(); });
 
-    // COMMAND PALETTE
-    function openCommandPalette() {
-      const html = `
-        <input id="cmd-input" class="input" type="search" placeholder="Cari order, komponen, atau ketik perintah..." autofocus />
-        <div id="cmd-results" class="cmd-list"></div>
-      `;
-      openModal('Command Palette', html, (body) => {
-        const actions = [
-          { label: '+ Tambah Order Baru', hint: 'AKSI', run: () => openOrderModal() },
-          { label: '+ Catat Pengeluaran', hint: 'AKSI', run: () => openExpenseModal() },
-          { label: '+ Catat Pemasukan', hint: 'AKSI', run: () => openPaymentModal() },
-          { label: '+ Tambah Komponen Project', hint: 'AKSI', run: () => openComponentModal() },
-          { label: 'Buka RINGKAS', hint: 'TAB', run: () => { closeModal(); switchTab('ringkas'); } },
-          { label: 'Buka ORDER', hint: 'TAB', run: () => { closeModal(); switchTab('order'); } },
-          { label: 'Buka MUTASI', hint: 'TAB', run: () => { closeModal(); switchTab('mutasi'); } },
-          { label: 'Buka ALAT (Komponen Project)', hint: 'TAB', run: () => { closeModal(); switchTab('alat'); } },
-          { label: 'Buka AKUN', hint: 'TAB', run: () => { closeModal(); switchTab('akun'); } }
-        ];
+    function renderCalendar() {
+      const y = calCursor.getFullYear();
+      const m = calCursor.getMonth();
+      const months = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+      $("cal-label").textContent = `${months[m]} ${y}`;
 
-        const draw = (q = '') => {
-          const term = q.trim().toLowerCase();
-          const dyn = [];
-          if (term) {
-            state.orders
-              .filter(o => `${o.title} ${o.client}`.toLowerCase().includes(term))
-              .slice(0, 5)
-              .forEach(o => dyn.push({ label: `${o.title} — ${o.client}`, hint: 'ORDER', run: () => openOrderDetail(o.id) }));
-            state.components
-              .filter(c => `${c.name} ${c.projectName}`.toLowerCase().includes(term))
-              .slice(0, 5)
-              .forEach(c => dyn.push({ label: `${c.name} (×${c.qty})`, hint: 'KOMPONEN', run: () => openComponentModal(c) }));
-          }
-          const list = [...actions.filter(a => !term || a.label.toLowerCase().includes(term)), ...dyn];
-          const res = $('#cmd-results', body);
-          res.innerHTML = list.length
-            ? list.map((it, i) => `
-                <button type="button" class="cmd-item" data-cmd-i="${i}">
-                  <span>${esc(it.label)}</span>
-                  <span class="mono text-dim" style="font-size:10px;">${esc(it.hint)}</span>
-                </button>
-              `).join('')
-            : '<div class="empty">Tidak ada hasil.</div>';
-          $$('[data-cmd-i]', res).forEach(btn =>
-            btn.addEventListener('click', () => list[Number(btn.dataset.cmdI)].run())
-          );
-        };
+      const firstDay = new Date(y, m, 1).getDay();
+      const start = new Date(y, m, 1 - firstDay);
+      const todayStr = toISODate(new Date());
+      const deadlineSet = new Set(orders.map((o) => o.deadline).filter(Boolean));
 
-        draw('');
-        $('#cmd-input', body).addEventListener('input', e => draw(e.target.value));
+      const dows = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+      let html = dows.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+      for (let i = 0; i < 42; i++) {
+        const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        const ds = toISODate(cur);
+        const cls = [
+          "cal-day",
+          cur.getMonth() !== m ? "other-month" : "",
+          ds === todayStr ? "today" : "",
+          ds === selectedDateStr ? "selected" : ""
+        ].filter(Boolean).join(" ");
+        html += `<div class="${cls}" data-date="${ds}">${cur.getDate()}${deadlineSet.has(ds) ? '<span class="cal-dot"></span>' : ""}</div>`;
+      }
+      $("cal-grid").innerHTML = html;
+      $("cal-grid").querySelectorAll("[data-date]").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedDateStr = el.dataset.date;
+          renderCalendar();
+        });
       });
-    }
 
-    // HEADER & TOOLBAR BUTTONS
-    $('#btn-open-cmd').addEventListener('click', openCommandPalette);
-    $('#btn-header-new-order').addEventListener('click', () => openOrderModal());
-    $('#btn-order-new').addEventListener('click', () => openOrderModal());
-    $('#btn-new-income').addEventListener('click', () => openPaymentModal());
-    $('#btn-new-expense').addEventListener('click', () => openExpenseModal());
-    $('#btn-new-component').addEventListener('click', () => openComponentModal());
-
-    // REGISTER SERVICE WORKER (with auto-update check)
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(reg => reg.update().catch(() => {}))
-          .catch(() => {});
-      });
+      const dayOrders = orders.filter((o) => o.deadline === selectedDateStr);
+      $("cal-day-detail").innerHTML = dayOrders.length
+        ? dayOrders.map((o) => `<div class="item" style="margin-top:6px;"><div class="item-title">${esc(o.title)}</div><div class="item-meta">${esc(o.client)} • ${esc(o.status)}</div></div>`).join("")
+        : `<div class="item-meta">Tidak ada deadline pada ${selectedDateStr}.</div>`;
     }
   </script>
 </body>

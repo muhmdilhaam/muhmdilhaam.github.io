@@ -591,7 +591,7 @@
       </div>
 
       <div id="pay-qris-panel" class="qr-box">
-        <img id="pay-qris-img" alt="QRIS" />
+        <img id="pay-qris-img" alt="QRIS" onerror="this.classList.add('hidden')" />
         <div id="pay-qris-text" class="qr-payload"></div>
         <div style="margin-top:8px;display:flex;gap:8px;justify-content:center;">
           <button id="btn-copy-qris" class="btn btn-sm" type="button">Salin Payload QRIS</button>
@@ -629,7 +629,7 @@
           <label class="form-label">Referensi / Bukti Transfer</label>
           <input id="pay-ref" class="input mono" type="text" />
         </div>
-        <button class="btn btn-ok btn-block" type="submit">Konfirmasi Pembayaran & Catat Mutasi</button>
+        <button class="btn btn-ok btn-block" type="submit">Konfirmasi Masuk ke DANA & Catat Mutasi</button>
       </form>
     </div>
   </div>
@@ -921,8 +921,17 @@
           await updateDoc(doc(col, id), payload);
           showToast("Order diperbarui");
         } else {
-          await addDoc(col, { ...payload, createdAt: serverTimestamp() });
+          const createdRef = await addDoc(col, { ...payload, createdAt: serverTimestamp() });
           showToast("Order ditambahkan");
+          closeModal("modal-order");
+          if (payload.paid > 0) {
+            const newOrderObj = { id: createdRef.id, ...payload };
+            activePayOrder = newOrderObj;
+            openPayModal(newOrderObj);
+            $("pay-amount").value = payload.paid;
+            renderPaymentPanels();
+            return;
+          }
         }
         closeModal("modal-order");
       } catch (err) {
@@ -1000,7 +1009,8 @@
         <div class="item-title">${esc(ord.title)}</div>
         <div class="item-meta">${esc(ord.client)} • Total ${fmtRp(ord.price)} • Dibayar ${fmtRp(ord.paid)} • Sisa ${fmtRp(sisa)}</div>
       `;
-      $("pay-amount").value = sisa > 0 ? sisa : Math.max(1, Number(ord.price) || 1);
+      const dpDefault = (Number(ord.paid) > 0 && sisa > 0) ? sisa : (Number(ord.paid) > 0 ? Number(ord.paid) : (sisa > 0 ? sisa : Math.max(1, Number(ord.price) || 1)));
+      $("pay-amount").value = dpDefault;
       $("pay-ref").value = "";
       payMethod = "QRIS";
       $("pay-method-chips").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x.dataset.method === "QRIS"));
@@ -1368,7 +1378,7 @@
             </div>
             ${o.note ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">${esc(o.note)}</div>` : ""}
             <div class="item-actions">
-              <button class="btn btn-sm btn-ok" data-pay-ord="${o.id}" type="button">QRIS / DANA</button>
+              <button class="btn btn-sm btn-ok" data-pay-ord="${o.id}" type="button">QRIS DP</button>
               <button class="btn btn-sm" data-edit-ord="${o.id}" type="button">Edit</button>
               <button class="btn btn-sm btn-danger" data-del-ord="${o.id}" type="button">Hapus</button>
             </div>

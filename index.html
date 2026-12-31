@@ -117,6 +117,7 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
     .textarea { resize: vertical; min-height: 70px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .chip {
@@ -149,6 +150,33 @@
       text-align: center; padding: 24px 12px; color: var(--muted); font-size: 12px;
       border: 1px dashed var(--border); border-radius: 8px;
     }
+
+    .project-group {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px; margin-bottom: 10px;
+    }
+    .project-group-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding-bottom: 10px; margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-group-title { font-size: 14px; font-weight: 700; }
+    .project-group-sub { font-size: 11px; color: var(--muted); font-family: var(--font-mono); margin-top: 2px; }
+    .comp-row-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; margin-bottom: 8px;
+    }
+    .comp-row-card:last-child { margin-bottom: 0; }
+
+    .batch-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; margin-bottom: 10px;
+    }
+    .batch-row {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; margin-bottom: 8px;
+    }
+    .batch-row:last-child { margin-bottom: 0; }
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
     .cal-dow { font-family: var(--font-mono); font-size: 10px; color: var(--muted); padding: 4px 0; }
@@ -193,7 +221,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 16px;
     }
@@ -338,7 +366,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Nominal (Rp)</label>
-                <input id="mut-amount" class="input mono" type="number" min="1" required placeholder="0" />
+                <input id="mut-amount" class="input mono" type="number" min="1" required />
               </div>
             </div>
             <div class="row-2">
@@ -348,12 +376,12 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Kategori</label>
-                <input id="mut-cat" class="input" type="text" placeholder="DP / Pelunasan / Komponen" />
+                <input id="mut-cat" class="input" type="text" />
               </div>
             </div>
             <div class="form-group">
               <label class="form-label">Deskripsi</label>
-              <input id="mut-desc" class="input" type="text" required placeholder="Contoh: Pembayaran tahap 1" />
+              <input id="mut-desc" class="input" type="text" required />
             </div>
             <button class="btn btn-primary btn-block" type="submit">Simpan Mutasi</button>
           </form>
@@ -377,17 +405,18 @@
           <div class="card-head">
             <div>
               <div class="card-title">Komponen Project</div>
-              <div class="card-sub">Pantau pembelian, stok, dan biaya komponen tiap project</div>
+              <div class="card-sub">Kelompok komponen per project, bisa tambah banyak sekaligus</div>
             </div>
-            <button id="btn-open-comp-modal" class="btn btn-primary btn-sm" type="button">+ Komponen</button>
+            <button id="btn-open-comp-modal" class="btn btn-primary btn-sm" type="button">+ Komponen Project</button>
           </div>
+          <div class="chips" id="comp-project-chips"></div>
           <div class="chips" id="comp-filter-chips">
             <button class="chip active" data-filter="ALL" type="button">Semua</button>
             <button class="chip" data-filter="Perlu Beli" type="button">Perlu Beli</button>
             <button class="chip" data-filter="Dipesan" type="button">Dipesan</button>
             <button class="chip" data-filter="Tersedia" type="button">Tersedia</button>
           </div>
-          <div id="comp-list" class="list"></div>
+          <div id="comp-list"></div>
         </div>
       </section>
 
@@ -402,23 +431,23 @@
           <form id="form-settings">
             <div class="form-group">
               <label class="form-label">Nama Brand</label>
-              <input id="set-brand" class="input" type="text" placeholder="strider.tech" />
+              <input id="set-brand" class="input" type="text" />
             </div>
             <div class="form-group">
               <label class="form-label">Nama Pemilik / Penanggung Jawab</label>
-              <input id="set-owner" class="input" type="text" placeholder="Muhamad Ilham" />
+              <input id="set-owner" class="input" type="text" />
             </div>
             <div class="form-group">
               <label class="form-label">Nomor WhatsApp / Kontak</label>
-              <input id="set-phone" class="input mono" type="text" placeholder="08xxxxxxxxxx" />
+              <input id="set-phone" class="input mono" type="text" />
             </div>
             <div class="form-group">
               <label class="form-label">Bank & Nomor Rekening</label>
-              <input id="set-bank" class="input mono" type="text" placeholder="BCA / Mandiri / E-Wallet" />
+              <input id="set-bank" class="input mono" type="text" />
             </div>
             <div class="form-group">
               <label class="form-label">Catatan Footer Invoice</label>
-              <textarea id="set-note" class="textarea" placeholder="Terima kasih atas kerja samanya."></textarea>
+              <textarea id="set-note" class="textarea"></textarea>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Simpan Pengaturan</button>
           </form>
@@ -460,6 +489,7 @@
     </nav>
   </div>
 
+  <!-- MODAL ORDER -->
   <div id="modal-order" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -470,12 +500,12 @@
         <input id="ord-id" type="hidden" />
         <div class="form-group">
           <label class="form-label">Judul Project / Order</label>
-          <input id="ord-title" class="input" type="text" required placeholder="Contoh: Sistem Monitoring IoT" />
+          <input id="ord-title" class="input" type="text" required />
         </div>
         <div class="row-2">
           <div class="form-group">
             <label class="form-label">Klien</label>
-            <input id="ord-client" class="input" type="text" required placeholder="Nama klien" />
+            <input id="ord-client" class="input" type="text" required />
           </div>
           <div class="form-group">
             <label class="form-label">Status</label>
@@ -489,11 +519,11 @@
         <div class="row-2">
           <div class="form-group">
             <label class="form-label">Harga Total (Rp)</label>
-            <input id="ord-price" class="input mono" type="number" min="0" required placeholder="0" />
+            <input id="ord-price" class="input mono" type="number" min="0" required />
           </div>
           <div class="form-group">
             <label class="form-label">Sudah Dibayar (Rp)</label>
-            <input id="ord-paid" class="input mono" type="number" min="0" value="0" placeholder="0" />
+            <input id="ord-paid" class="input mono" type="number" min="0" value="0" />
           </div>
         </div>
         <div class="form-group">
@@ -502,54 +532,71 @@
         </div>
         <div class="form-group">
           <label class="form-label">Catatan</label>
-          <textarea id="ord-note" class="textarea" placeholder="Detail singkat pengerjaan"></textarea>
+          <textarea id="ord-note" class="textarea"></textarea>
         </div>
         <button class="btn btn-primary btn-block" type="submit">Simpan Order</button>
       </form>
     </div>
   </div>
 
+  <!-- MODAL KOMPONEN (BATCH PER PROJECT & EDIT SATUAN) -->
   <div id="modal-comp" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <div id="modal-comp-title" class="modal-title">Tambah Komponen</div>
+        <div id="modal-comp-title" class="modal-title">Tambah Komponen Project</div>
         <button class="btn btn-sm" data-close="modal-comp" type="button">Tutup</button>
       </div>
       <form id="form-comp">
         <input id="comp-id" type="hidden" />
         <div class="form-group">
-          <label class="form-label">Nama Komponen</label>
-          <input id="comp-name" class="input" type="text" required placeholder="Contoh: ESP32-C3 Super Mini" />
+          <label class="form-label">Project / Order</label>
+          <select id="comp-project-select" class="select"></select>
         </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label class="form-label">Project / Order</label>
-            <input id="comp-project" class="input" type="text" placeholder="Nama project" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Status</label>
-            <select id="comp-status" class="select">
-              <option value="Perlu Beli">Perlu Beli</option>
-              <option value="Dipesan">Dipesan</option>
-              <option value="Tersedia">Tersedia</option>
-            </select>
-          </div>
+        <div id="comp-project-custom-wrap" class="form-group hidden">
+          <label class="form-label">Nama Project Manual</label>
+          <input id="comp-project-custom" class="input" type="text" />
         </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label class="form-label">Jumlah (Qty)</label>
-            <input id="comp-qty" class="input mono" type="number" min="1" value="1" required />
+
+        <div id="comp-batch-section">
+          <div class="card-head" style="margin-bottom:8px;">
+            <div class="form-label" style="margin:0;">Daftar Komponen</div>
+            <button id="btn-add-comp-row" class="btn btn-sm" type="button">+ Baris Komponen</button>
           </div>
+          <div id="comp-batch-rows" class="batch-box"></div>
+          <button class="btn btn-primary btn-block" type="submit">Simpan Semua Komponen</button>
+        </div>
+
+        <div id="comp-single-section" class="hidden">
           <div class="form-group">
-            <label class="form-label">Harga Satuan (Rp)</label>
-            <input id="comp-price" class="input mono" type="number" min="0" value="0" required />
+            <label class="form-label">Nama Komponen</label>
+            <input id="comp-name" class="input" type="text" />
           </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label class="form-label">Status</label>
+              <select id="comp-status" class="select">
+                <option value="Perlu Beli">Perlu Beli</option>
+                <option value="Dipesan">Dipesan</option>
+                <option value="Tersedia">Tersedia</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Jumlah (Qty)</label>
+              <input id="comp-qty" class="input mono" type="number" min="1" value="1" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label class="form-label">Harga Satuan (Rp)</label>
+              <input id="comp-price" class="input mono" type="number" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Catatan / Toko</label>
+              <input id="comp-note" class="input" type="text" />
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Simpan Perubahan</button>
         </div>
-        <div class="form-group">
-          <label class="form-label">Catatan / Toko</label>
-          <input id="comp-note" class="input" type="text" placeholder="Opsional" />
-        </div>
-        <button class="btn btn-primary btn-block" type="submit">Simpan Komponen</button>
       </form>
     </div>
   </div>
@@ -588,6 +635,8 @@
     let orderFilter = "ALL";
     let mutasiFilter = "ALL";
     let compFilter = "ALL";
+    let compProjectFilter = "ALL";
+    let isEditingSingleComp = false;
     let calCursor = new Date();
     let selectedDateStr = toISODate(new Date());
 
@@ -733,6 +782,7 @@
     bindChips("mutasi-filter-chips", (f) => { mutasiFilter = f; renderMutasi(); });
     bindChips("comp-filter-chips", (f) => { compFilter = f; renderComponents(); });
 
+    // Orders CRUD
     function openOrderModal(ord = null) {
       $("modal-order-title").textContent = ord ? "Edit Order" : "Tambah Order";
       $("ord-id").value = ord ? ord.id : "";
@@ -756,8 +806,8 @@
         title: $("ord-title").value.trim(),
         client: $("ord-client").value.trim(),
         status: $("ord-status").value,
-        price: Math.max(0, Number($("ord-price").value) || 0),
-        paid: Math.max(0, Number($("ord-paid").value) || 0),
+        price: Math.max(0, Math.round(Number($("ord-price").value) || 0)),
+        paid: Math.max(0, Math.round(Number($("ord-paid").value) || 0)),
         deadline: $("ord-deadline").value,
         note: $("ord-note").value.trim(),
         updatedAt: serverTimestamp()
@@ -777,13 +827,14 @@
       }
     });
 
+    // Mutasi CRUD
     $("form-mutasi").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
       const type = $("mut-type").value;
       const payload = {
         type,
-        amount: Math.max(0, Number($("mut-amount").value) || 0),
+        amount: Math.max(0, Math.round(Number($("mut-amount").value) || 0)),
         date: $("mut-date").value || toISODate(new Date()),
         category: $("mut-cat").value.trim(),
         description: $("mut-desc").value.trim(),
@@ -800,40 +851,183 @@
       }
     });
 
-    function openCompModal(c = null) {
-      $("modal-comp-title").textContent = c ? "Edit Komponen" : "Tambah Komponen";
-      $("comp-id").value = c ? c.id : "";
-      $("comp-name").value = c ? (c.name || "") : "";
-      $("comp-project").value = c ? (c.project || "") : "";
-      $("comp-status").value = c ? (c.status || "Perlu Beli") : "Perlu Beli";
-      $("comp-qty").value = c ? (c.qty || 1) : 1;
-      $("comp-price").value = c ? (c.price ?? 0) : 0;
-      $("comp-note").value = c ? (c.note || "") : "";
+    // Components Project Batch & Single Edit
+    function getProjectOptions() {
+      const set = new Set();
+      orders.forEach((o) => { if (o.title) set.add(o.title.trim()); });
+      components.forEach((c) => { if (c.project) set.add(c.project.trim()); });
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function populateProjectSelect(selectedProject = "", forceManual = false) {
+      const sel = $("comp-project-select");
+      const opts = getProjectOptions();
+      sel.innerHTML = [
+        ...opts.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`),
+        `<option value="__MANUAL__">Project Baru / Manual</option>`
+      ].join("");
+
+      if (forceManual) {
+        sel.value = "__MANUAL__";
+        $("comp-project-custom-wrap").classList.remove("hidden");
+        $("comp-project-custom").value = selectedProject || "";
+      } else if (selectedProject && opts.includes(selectedProject)) {
+        sel.value = selectedProject;
+        $("comp-project-custom-wrap").classList.add("hidden");
+        $("comp-project-custom").value = "";
+      } else if (opts.length > 0) {
+        sel.value = opts[0];
+        $("comp-project-custom-wrap").classList.add("hidden");
+        $("comp-project-custom").value = "";
+      } else {
+        sel.value = "__MANUAL__";
+        $("comp-project-custom-wrap").classList.remove("hidden");
+        $("comp-project-custom").value = selectedProject || "";
+      }
+    }
+
+    $("comp-project-select").addEventListener("change", () => {
+      const isManual = $("comp-project-select").value === "__MANUAL__";
+      $("comp-project-custom-wrap").classList.toggle("hidden", !isManual);
+    });
+
+    function createBatchRowHtml(idx) {
+      return `
+        <div class="batch-row" data-batch-row>
+          <div class="item-top" style="margin-bottom:8px;">
+            <span class="mono" style="font-size:11px;color:var(--muted);">Komponen #${idx + 1}</span>
+            <button class="btn btn-sm btn-danger" type="button" data-remove-row>Hapus</button>
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label">Nama Komponen</label>
+            <input class="input batch-name" type="text" required />
+          </div>
+          <div class="row-3" style="margin-bottom:8px;">
+            <div>
+              <label class="form-label">Status</label>
+              <select class="select batch-status">
+                <option value="Perlu Beli">Perlu Beli</option>
+                <option value="Dipesan">Dipesan</option>
+                <option value="Tersedia">Tersedia</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Qty</label>
+              <input class="input mono batch-qty" type="number" min="1" value="1" required />
+            </div>
+            <div>
+              <label class="form-label">Harga</label>
+              <input class="input mono batch-price" type="number" min="0" value="0" required />
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Catatan / Toko</label>
+            <input class="input batch-note" type="text" />
+          </div>
+        </div>`;
+    }
+
+    function renumberBatchRows() {
+      const rows = $("comp-batch-rows").querySelectorAll("[data-batch-row]");
+      rows.forEach((row, i) => {
+        const lbl = row.querySelector(".item-top span");
+        if (lbl) lbl.textContent = `Komponen #${i + 1}`;
+        const delBtn = row.querySelector("[data-remove-row]");
+        if (delBtn) delBtn.classList.toggle("hidden", rows.length <= 1);
+      });
+    }
+
+    function addBatchRow() {
+      const container = $("comp-batch-rows");
+      const idx = container.querySelectorAll("[data-batch-row]").length;
+      container.insertAdjacentHTML("beforeend", createBatchRowHtml(idx));
+      const newRow = container.lastElementChild;
+      newRow.querySelector("[data-remove-row]").addEventListener("click", () => {
+        newRow.remove();
+        renumberBatchRows();
+      });
+      renumberBatchRows();
+    }
+
+    $("btn-add-comp-row").addEventListener("click", addBatchRow);
+
+    function openBatchCompModal(presetProject = "") {
+      isEditingSingleComp = false;
+      $("modal-comp-title").textContent = "Tambah Komponen Project";
+      $("comp-id").value = "";
+      $("comp-batch-section").classList.remove("hidden");
+      $("comp-single-section").classList.add("hidden");
+      const targetProj = presetProject || (compProjectFilter !== "ALL" ? compProjectFilter : "");
+      populateProjectSelect(targetProj, false);
+      $("comp-batch-rows").innerHTML = "";
+      addBatchRow();
       openModal("modal-comp");
     }
-    $("btn-open-comp-modal").addEventListener("click", () => openCompModal());
+
+    function openSingleCompModal(comp) {
+      isEditingSingleComp = true;
+      $("modal-comp-title").textContent = "Edit Komponen";
+      $("comp-id").value = comp.id;
+      $("comp-batch-section").classList.add("hidden");
+      $("comp-single-section").classList.remove("hidden");
+      populateProjectSelect(comp.project || "", false);
+      $("comp-name").value = comp.name || "";
+      $("comp-status").value = comp.status || "Perlu Beli";
+      $("comp-qty").value = comp.qty || 1;
+      $("comp-price").value = comp.price ?? 0;
+      $("comp-note").value = comp.note || "";
+      openModal("modal-comp");
+    }
+
+    $("btn-open-comp-modal").addEventListener("click", () => openBatchCompModal());
 
     $("form-comp").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
-      const id = $("comp-id").value;
-      const payload = {
-        name: $("comp-name").value.trim(),
-        project: $("comp-project").value.trim(),
-        status: $("comp-status").value,
-        qty: Math.max(1, Number($("comp-qty").value) || 1),
-        price: Math.max(0, Number($("comp-price").value) || 0),
-        note: $("comp-note").value.trim(),
-        updatedAt: serverTimestamp()
-      };
+      const selVal = $("comp-project-select").value;
+      const projectName = selVal === "__MANUAL__"
+        ? $("comp-project-custom").value.trim()
+        : selVal.trim();
+
+      if (!projectName) {
+        showToast("Pilih atau isi nama project terlebih dahulu");
+        return;
+      }
+
+      const col = collection(db, `users/${currentUser.uid}/components`);
       try {
-        const col = collection(db, `users/${currentUser.uid}/components`);
-        if (id) {
+        if (isEditingSingleComp) {
+          const id = $("comp-id").value;
+          const payload = {
+            project: projectName,
+            name: $("comp-name").value.trim(),
+            status: $("comp-status").value,
+            qty: Math.max(1, Math.round(Number($("comp-qty").value) || 1)),
+            price: Math.max(0, Math.round(Number($("comp-price").value) || 0)),
+            note: $("comp-note").value.trim(),
+            updatedAt: serverTimestamp()
+          };
           await updateDoc(doc(col, id), payload);
           showToast("Komponen diperbarui");
         } else {
-          await addDoc(col, { ...payload, createdAt: serverTimestamp() });
-          showToast("Komponen ditambahkan");
+          const rows = Array.from($("comp-batch-rows").querySelectorAll("[data-batch-row]"));
+          const items = rows.map((row) => ({
+            project: projectName,
+            name: row.querySelector(".batch-name").value.trim(),
+            status: row.querySelector(".batch-status").value,
+            qty: Math.max(1, Math.round(Number(row.querySelector(".batch-qty").value) || 1)),
+            price: Math.max(0, Math.round(Number(row.querySelector(".batch-price").value) || 0)),
+            note: row.querySelector(".batch-note").value.trim(),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          })).filter((item) => item.name.length > 0);
+
+          if (!items.length) {
+            showToast("Isi minimal satu nama komponen");
+            return;
+          }
+          await Promise.all(items.map((item) => addDoc(col, item)));
+          showToast(`${items.length} komponen tersimpan`);
         }
         closeModal("modal-comp");
       } catch (err) {
@@ -841,6 +1035,7 @@
       }
     });
 
+    // Settings
     $("form-settings").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentUser) return;
@@ -859,6 +1054,7 @@
       }
     });
 
+    // Renders
     function renderAll() {
       const totalIncome = payments.reduce((a, b) => a + (Number(b.amount) || 0), 0);
       const totalExpense = expenses.reduce((a, b) => a + (Number(b.amount) || 0), 0);
@@ -963,34 +1159,81 @@
     }
 
     function renderComponents() {
+      const projectChips = $("comp-project-chips");
+      const projects = getProjectOptions();
+      if (compProjectFilter !== "ALL" && !projects.includes(compProjectFilter)) {
+        compProjectFilter = "ALL";
+      }
+      projectChips.innerHTML = [
+        `<button class="chip ${compProjectFilter === "ALL" ? "active" : ""}" data-proj="ALL" type="button">Semua Project</button>`,
+        ...projects.map((p) => `<button class="chip ${compProjectFilter === p ? "active" : ""}" data-proj="${esc(p)}" type="button">${esc(p)}</button>`)
+      ].join("");
+      projectChips.querySelectorAll("[data-proj]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          compProjectFilter = btn.dataset.proj;
+          renderComponents();
+        });
+      });
+
       const list = $("comp-list");
-      const rows = compFilter === "ALL" ? components : components.filter((c) => c.status === compFilter);
-      if (!rows.length) {
-        list.innerHTML = '<div class="empty">Belum ada komponen project.</div>';
+      const filtered = components.filter((c) => {
+        const matchProj = compProjectFilter === "ALL" || (c.project || "") === compProjectFilter;
+        const matchStatus = compFilter === "ALL" || c.status === compFilter;
+        return matchProj && matchStatus;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<div class="empty">Belum ada komponen pada filter ini.</div>';
         return;
       }
-      list.innerHTML = rows.map((c) => {
-        const total = (Number(c.qty) || 1) * (Number(c.price) || 0);
-        const bClass = c.status === "Tersedia" ? "badge-ok" : c.status === "Dipesan" ? "badge-warn" : "badge-bad";
-        return `
-          <div class="item">
-            <div class="item-top">
-              <div>
-                <div class="item-title">${esc(c.name)}</div>
-                <div class="item-meta">${esc(c.project || "Umum")} • ${c.qty || 1}x ${fmtRp(c.price)} = ${fmtRp(total)}</div>
+
+      const grouped = new Map();
+      filtered.forEach((c) => {
+        const key = (c.project || "").trim() || "Tanpa Project";
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(c);
+      });
+
+      const orderCycle = ["Perlu Beli", "Dipesan", "Tersedia"];
+      list.innerHTML = Array.from(grouped.entries()).map(([projName, items]) => {
+        const subtotal = items.reduce((s, x) => s + ((Number(x.qty) || 1) * (Number(x.price) || 0)), 0);
+        const rowsHtml = items.map((c) => {
+          const total = (Number(c.qty) || 1) * (Number(c.price) || 0);
+          const bClass = c.status === "Tersedia" ? "badge-ok" : c.status === "Dipesan" ? "badge-warn" : "badge-bad";
+          return `
+            <div class="comp-row-card">
+              <div class="item-top">
+                <div>
+                  <div class="item-title">${esc(c.name)}</div>
+                  <div class="item-meta">${c.qty || 1}x ${fmtRp(c.price)} = ${fmtRp(total)}</div>
+                </div>
+                <span class="badge ${bClass}">${esc(c.status)}</span>
               </div>
-              <span class="badge ${bClass}">${esc(c.status)}</span>
+              ${c.note ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">${esc(c.note)}</div>` : ""}
+              <div class="item-actions">
+                <button class="btn btn-sm" data-cycle-comp="${c.id}" type="button">Ubah Status</button>
+                <button class="btn btn-sm" data-edit-comp="${c.id}" type="button">Edit</button>
+                <button class="btn btn-sm btn-danger" data-del-comp="${c.id}" type="button">Hapus</button>
+              </div>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="project-group">
+            <div class="project-group-head">
+              <div>
+                <div class="project-group-title">${esc(projName)}</div>
+                <div class="project-group-sub">${items.length} komponen • Total ${fmtRp(subtotal)}</div>
+              </div>
+              <button class="btn btn-sm" data-add-proj-comp="${esc(projName)}" type="button">+ Komponen</button>
             </div>
-            ${c.note ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">${esc(c.note)}</div>` : ""}
-            <div class="item-actions">
-              <button class="btn btn-sm" data-cycle-comp="${c.id}" type="button">Ubah Status</button>
-              <button class="btn btn-sm" data-edit-comp="${c.id}" type="button">Edit</button>
-              <button class="btn btn-sm btn-danger" data-del-comp="${c.id}" type="button">Hapus</button>
-            </div>
+            ${rowsHtml}
           </div>`;
       }).join("");
 
-      const orderCycle = ["Perlu Beli", "Dipesan", "Tersedia"];
+      list.querySelectorAll("[data-add-proj-comp]").forEach((btn) => {
+        btn.addEventListener("click", () => openBatchCompModal(btn.dataset.addProjComp));
+      });
       list.querySelectorAll("[data-cycle-comp]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           if (!currentUser) return;
@@ -1003,7 +1246,7 @@
       list.querySelectorAll("[data-edit-comp]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const comp = components.find((x) => x.id === btn.dataset.editComp);
-          if (comp) openCompModal(comp);
+          if (comp) openSingleCompModal(comp);
         });
       });
       list.querySelectorAll("[data-del-comp]").forEach((btn) => {

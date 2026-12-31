@@ -858,16 +858,21 @@
       }, (e) => console.warn("components:", e.message)));
 
       unsubs.push(onSnapshot(doc(db, `${base}/settings/config`), (snap) => {
-        if (!snap.exists()) return;
+        if (!snap.exists()) {
+          if (!$("set-dana-phone").value) $("set-dana-phone").value = "0895416095857";
+          if (!$("set-dana-url").value) $("set-dana-url").value = "https://m.dana.id/n/link/minta?full_url=https://qr.dana.id/v1/281012012019061642526217";
+          if (!$("set-qris-image").value) $("set-qris-image").value = "./qris-dana.png";
+          return;
+        }
         settings = snap.data();
         $("set-brand").value = settings.brand || "";
         $("set-owner").value = settings.owner || "";
         $("set-phone").value = settings.phone || "";
         $("set-bank").value = settings.bank || "";
-        $("set-dana-phone").value = settings.danaPhone || "";
-        $("set-dana-url").value = settings.danaUrl || "";
+        $("set-dana-phone").value = settings.danaPhone || "0895416095857";
+        $("set-dana-url").value = settings.danaUrl || "https://m.dana.id/n/link/minta?full_url=https://qr.dana.id/v1/281012012019061642526217";
         $("set-qris-payload").value = settings.qrisPayload || "";
-        $("set-qris-image").value = settings.qrisImage || "";
+        $("set-qris-image").value = settings.qrisImage || "./qris-dana.png";
         $("set-fn-url").value = settings.functionsCreatePaymentUrl || "";
         $("set-note").value = settings.note || "";
       }, (e) => console.warn("settings:", e.message)));
@@ -961,15 +966,22 @@
         $("pay-qris-img").classList.remove("hidden");
       }
 
-      const danaPhone = (settings.danaPhone || "").trim() || "-";
+      const danaPhone = (settings.danaPhone || "0895416095857").trim() || "-";
       $("pay-dana-phone").textContent = danaPhone;
       const danaBtn = $("btn-open-dana");
-      const danaUrl = (settings.danaUrl || "").trim();
+      const danaUrl = (settings.danaUrl || "https://m.dana.id/n/link/minta?full_url=https://qr.dana.id/v1/281012012019061642526217").trim();
       if (danaUrl) {
         danaBtn.href = danaUrl;
         danaBtn.classList.remove("hidden");
       } else {
         danaBtn.classList.add("hidden");
+      }
+
+      const qrisImgEl = $("pay-qris-img");
+      const qrisCustom = (settings.qrisImage || "./qris-dana.png").trim();
+      if (qrisCustom) {
+        qrisImgEl.src = qrisCustom;
+        qrisImgEl.classList.remove("hidden");
       }
     }
 

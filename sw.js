@@ -1,8 +1,9 @@
-const CACHE_NAME = 'strider-tech-v7';
+const CACHE_NAME = 'strider-tech-v8';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './qris-dana.png',
   './strider-logo.svg',
   './strider-icon-192.png',
   './strider-icon-512.png'

@@ -63,10 +63,11 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: 0.15s ease; font-family: var(--font-sans);
+      cursor: pointer; transition: 0.15s ease; font-family: var(--font-sans); text-decoration: none;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-ok { background: var(--ok-soft); border-color: rgba(34,197,94,0.35); color: var(--ok); }
     .btn-danger { background: var(--bad-soft); border-color: rgba(239,68,68,0.35); color: var(--bad); }
     .btn-sm { padding: 5px 9px; font-size: 11px; }
     .btn-block { width: 100%; padding: 11px 14px; }
@@ -177,6 +178,20 @@
       border-radius: 8px; padding: 10px; margin-bottom: 8px;
     }
     .batch-row:last-child { margin-bottom: 0; }
+
+    .qr-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; text-align: center; margin-bottom: 12px;
+    }
+    .qr-box img {
+      max-width: 220px; width: 100%; height: auto; border-radius: 8px;
+      border: 1px solid var(--border); margin: 0 auto 10px; display: block;
+    }
+    .qr-payload {
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+      word-break: break-all; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px; text-align: left;
+    }
 
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
     .cal-dow { font-family: var(--font-mono); font-size: 10px; color: var(--muted); padding: 4px 0; }
@@ -333,7 +348,7 @@
           <div class="card-head">
             <div>
               <div class="card-title">Daftar Order</div>
-              <div class="card-sub">Kelola seluruh order & status pembayaran</div>
+              <div class="card-sub">Kelola seluruh order, pembayaran, QRIS & DANA</div>
             </div>
             <button id="btn-add-order-2" class="btn btn-primary btn-sm" type="button">+ Baru</button>
           </div>
@@ -424,7 +439,7 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">Identitas Usaha, Rekening & Invoice</div>
+              <div class="card-title">Identitas Usaha, Rekening & Pembayaran</div>
               <div class="card-sub">Tersimpan otomatis ke Firestore</div>
             </div>
           </div>
@@ -444,6 +459,24 @@
             <div class="form-group">
               <label class="form-label">Bank & Nomor Rekening</label>
               <input id="set-bank" class="input mono" type="text" />
+            </div>
+            <div class="row-2">
+              <div class="form-group">
+                <label class="form-label">Nomor / ID DANA</label>
+                <input id="set-dana-phone" class="input mono" type="text" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Link Pembayaran DANA</label>
+                <input id="set-dana-url" class="input" type="url" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">QRIS Payload / EMV String</label>
+              <textarea id="set-qris-payload" class="textarea" style="min-height:56px;"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">URL Gambar QRIS (Opsional)</label>
+              <input id="set-qris-image" class="input" type="url" />
             </div>
             <div class="form-group">
               <label class="form-label">Catatan Footer Invoice</label>
@@ -539,7 +572,53 @@
     </div>
   </div>
 
-  <!-- MODAL KOMPONEN (BATCH PER PROJECT & EDIT SATUAN) -->
+  <!-- MODAL PEMBAYARAN QRIS & DANA -->
+  <div id="modal-pay" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="modal-title">Pembayaran Order</div>
+        <button class="btn btn-sm" data-close="modal-pay" type="button">Tutup</button>
+      </div>
+      <div id="pay-order-info" class="card" style="background:var(--bg);margin-bottom:12px;"></div>
+
+      <div class="chips" id="pay-method-chips">
+        <button class="chip active" data-method="QRIS" type="button">QRIS</button>
+        <button class="chip" data-method="DANA" type="button">DANA</button>
+      </div>
+
+      <div id="pay-qris-panel" class="qr-box">
+        <img id="pay-qris-img" alt="QRIS" />
+        <div id="pay-qris-text" class="qr-payload"></div>
+        <div style="margin-top:8px;display:flex;gap:8px;justify-content:center;">
+          <button id="btn-copy-qris" class="btn btn-sm" type="button">Salin Payload QRIS</button>
+        </div>
+      </div>
+
+      <div id="pay-dana-panel" class="qr-box hidden">
+        <div class="item-meta" style="margin-bottom:6px;">Nomor / ID DANA</div>
+        <div id="pay-dana-phone" class="mono" style="font-size:15px;font-weight:700;margin-bottom:10px;">-</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button id="btn-copy-dana" class="btn btn-sm" type="button">Salin Nomor DANA</button>
+          <a id="btn-open-dana" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer">Buka DANA</a>
+        </div>
+      </div>
+
+      <form id="form-confirm-pay">
+        <input id="pay-order-id" type="hidden" />
+        <div class="form-group">
+          <label class="form-label">Nominal Diterima (Rp)</label>
+          <input id="pay-amount" class="input mono" type="number" min="1" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Referensi / Bukti Transfer</label>
+          <input id="pay-ref" class="input mono" type="text" />
+        </div>
+        <button class="btn btn-ok btn-block" type="submit">Konfirmasi Pembayaran & Catat Mutasi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KOMPONEN -->
   <div id="modal-comp" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -632,11 +711,14 @@
     let payments = [];
     let expenses = [];
     let components = [];
+    let settings = {};
     let orderFilter = "ALL";
     let mutasiFilter = "ALL";
     let compFilter = "ALL";
     let compProjectFilter = "ALL";
     let isEditingSingleComp = false;
+    let payMethod = "QRIS";
+    let activePayOrder = null;
     let calCursor = new Date();
     let selectedDateStr = toISODate(new Date());
 
@@ -725,7 +807,7 @@
       if (!user) {
         $("auth-view").classList.remove("hidden");
         $("app-view").classList.add("hidden");
-        orders = []; payments = []; expenses = []; components = [];
+        orders = []; payments = []; expenses = []; components = []; settings = {};
         renderAll();
         return;
       }
@@ -761,12 +843,16 @@
 
       unsubs.push(onSnapshot(doc(db, `${base}/settings/config`), (snap) => {
         if (!snap.exists()) return;
-        const s = snap.data();
-        $("set-brand").value = s.brand || "";
-        $("set-owner").value = s.owner || "";
-        $("set-phone").value = s.phone || "";
-        $("set-bank").value = s.bank || "";
-        $("set-note").value = s.note || "";
+        settings = snap.data();
+        $("set-brand").value = settings.brand || "";
+        $("set-owner").value = settings.owner || "";
+        $("set-phone").value = settings.phone || "";
+        $("set-bank").value = settings.bank || "";
+        $("set-dana-phone").value = settings.danaPhone || "";
+        $("set-dana-url").value = settings.danaUrl || "";
+        $("set-qris-payload").value = settings.qrisPayload || "";
+        $("set-qris-image").value = settings.qrisImage || "";
+        $("set-note").value = settings.note || "";
       }, (e) => console.warn("settings:", e.message)));
     }
 
@@ -824,6 +910,112 @@
         closeModal("modal-order");
       } catch (err) {
         showToast("Gagal simpan order: " + err.message);
+      }
+    });
+
+    // Payment QRIS / DANA Modal (Semi-auto confirmation + Firestore payments)
+    function renderPaymentPanels() {
+      const isQris = payMethod === "QRIS";
+      $("pay-qris-panel").classList.toggle("hidden", !isQris);
+      $("pay-dana-panel").classList.toggle("hidden", isQris);
+
+      const amount = Math.max(1, Math.round(Number($("pay-amount").value) || 0));
+      const basePayload = (settings.qrisPayload || "").trim();
+      const displayPayload = basePayload
+        ? `${basePayload} | ORDER:${activePayOrder?.id || ""} | NOMINAL:${amount}`
+        : `STRIDER-QRIS | ORDER:${activePayOrder?.title || ""} | NOMINAL:${amount}`;
+
+      $("pay-qris-text").textContent = displayPayload;
+      if (settings.qrisImage) {
+        $("pay-qris-img").src = settings.qrisImage;
+        $("pay-qris-img").classList.remove("hidden");
+      } else {
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(displayPayload)}`;
+        $("pay-qris-img").src = qrUrl;
+        $("pay-qris-img").classList.remove("hidden");
+      }
+
+      const danaPhone = (settings.danaPhone || "").trim() || "-";
+      $("pay-dana-phone").textContent = danaPhone;
+      const danaBtn = $("btn-open-dana");
+      const danaUrl = (settings.danaUrl || "").trim();
+      if (danaUrl) {
+        danaBtn.href = danaUrl;
+        danaBtn.classList.remove("hidden");
+      } else {
+        danaBtn.classList.add("hidden");
+      }
+    }
+
+    $("pay-method-chips").querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        payMethod = chip.dataset.method;
+        $("pay-method-chips").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x === chip));
+        renderPaymentPanels();
+      });
+    });
+
+    $("pay-amount").addEventListener("input", renderPaymentPanels);
+
+    $("btn-copy-qris").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("pay-qris-text").textContent);
+        showToast("Payload QRIS disalin");
+      } catch {
+        showToast("Gagal menyalin");
+      }
+    });
+
+    $("btn-copy-dana").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("pay-dana-phone").textContent);
+        showToast("Nomor DANA disalin");
+      } catch {
+        showToast("Gagal menyalin");
+      }
+    });
+
+    function openPayModal(ord) {
+      activePayOrder = ord;
+      const sisa = Math.max(0, (Number(ord.price) || 0) - (Number(ord.paid) || 0));
+      $("pay-order-id").value = ord.id;
+      $("pay-order-info").innerHTML = `
+        <div class="item-title">${esc(ord.title)}</div>
+        <div class="item-meta">${esc(ord.client)} • Total ${fmtRp(ord.price)} • Dibayar ${fmtRp(ord.paid)} • Sisa ${fmtRp(sisa)}</div>
+      `;
+      $("pay-amount").value = sisa > 0 ? sisa : Math.max(1, Number(ord.price) || 1);
+      $("pay-ref").value = "";
+      payMethod = "QRIS";
+      $("pay-method-chips").querySelectorAll(".chip").forEach((x) => x.classList.toggle("active", x.dataset.method === "QRIS"));
+      renderPaymentPanels();
+      openModal("modal-pay");
+    }
+
+    $("form-confirm-pay").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || !activePayOrder) return;
+      const amount = Math.max(1, Math.round(Number($("pay-amount").value) || 0));
+      const ref = $("pay-ref").value.trim();
+      const base = `users/${currentUser.uid}`;
+      try {
+        await addDoc(collection(db, `${base}/payments`), {
+          type: "income",
+          amount,
+          date: toISODate(new Date()),
+          category: payMethod,
+          orderId: activePayOrder.id,
+          description: `Pembayaran ${payMethod} - ${activePayOrder.title}${ref ? " (" + ref + ")" : ""}`,
+          createdAt: serverTimestamp()
+        });
+        const newPaid = (Number(activePayOrder.paid) || 0) + amount;
+        await updateDoc(doc(db, `${base}/orders`, activePayOrder.id), {
+          paid: newPaid,
+          updatedAt: serverTimestamp()
+        });
+        closeModal("modal-pay");
+        showToast(`Pembayaran ${payMethod} tercatat`);
+      } catch (err) {
+        showToast("Gagal mencatat pembayaran: " + err.message);
       }
     });
 
@@ -1045,6 +1237,10 @@
           owner: $("set-owner").value.trim(),
           phone: $("set-phone").value.trim(),
           bank: $("set-bank").value.trim(),
+          danaPhone: $("set-dana-phone").value.trim(),
+          danaUrl: $("set-dana-url").value.trim(),
+          qrisPayload: $("set-qris-payload").value.trim(),
+          qrisImage: $("set-qris-image").value.trim(),
           note: $("set-note").value.trim(),
           updatedAt: serverTimestamp()
         }, { merge: true });
@@ -1100,12 +1296,19 @@
             </div>
             ${o.note ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">${esc(o.note)}</div>` : ""}
             <div class="item-actions">
+              <button class="btn btn-sm btn-ok" data-pay-ord="${o.id}" type="button">QRIS / DANA</button>
               <button class="btn btn-sm" data-edit-ord="${o.id}" type="button">Edit</button>
               <button class="btn btn-sm btn-danger" data-del-ord="${o.id}" type="button">Hapus</button>
             </div>
           </div>`;
       }).join("");
 
+      list.querySelectorAll("[data-pay-ord]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ord = orders.find((x) => x.id === btn.dataset.payOrd);
+          if (ord) openPayModal(ord);
+        });
+      });
       list.querySelectorAll("[data-edit-ord]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const ord = orders.find((x) => x.id === btn.dataset.editOrd);

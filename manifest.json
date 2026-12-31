@@ -1,0 +1,37 @@
+{
+  "name": "strider.tech — Buku Besar Presisi",
+  "short_name": "strider.tech",
+  "description": "Pencatatan order jokian, arus kas real-time, alokasi presisi Rupiah, dan invoice digital.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0E0F0E",
+  "theme_color": "#0E0F0E",
+  "lang": "id",
+  "categories": [
+    "finance",
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./strider-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./strider-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./strider-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
